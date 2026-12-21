@@ -1,136 +1,96 @@
 # Smart Agentic Engineering Toolkit
 
-[English](README.en.md)
+繁體中文 · [English](README.en.md)　　[互動範例](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#demo) · [安裝說明](docs/installation.md) · [技能目錄](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#skills) · [MIT](LICENSE)
 
-一組可獨立觸發、可驗收、可持續改進的軟體工程 skills。它把我們常用的工作方式整理成
-清楚的產品，而不是再造一套「所有任務都必須照表操課」的方法論。
+[![AI 寫好程式了。可以交付了嗎？開啟繁體中文互動指南](docs/assets/share-zh.png)](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/)
 
-建議路徑是：需要時先規格化，再實作、review、用測試或 incident drill 補足證據，直到
-主張被支持或遇到明確 stop condition。任務可以直接從診斷、實作、review 或 incident
-開始；小改動不必先產生計畫、WAL、worktree、subagent 或完整測試套件。
+**Smart Agentic Engineering Toolkit 是一套給 Codex、Hermes Agent 和其他相容開發工具使用的開源軟體工程技能組。** 17 個 Agent Skills 可以分開用。工程師能用具體案例重現問題、測試修正，帶隊的人則能看出誰負責整合、哪些結果已驗證、還缺什麼證據。
 
-若規格正在引入實質機制，先明問「Do we really need this to make things happen?」與「Is
-there a simpler and more direct way?」，把可觀察 outcome/invariant 與 mechanism proxy 分開，
-優先考慮刪除、人工操作、內嵌/即時計算或既有平台 primitive；只有確有需要才增加新狀態。
-這是條件式煞車，已清楚的小型 contract 仍可直接實作。
+## 你遇到哪個問題？
 
-**新finding不自動等於新scope。** 行動前先依已授權deliverable與claim分類為`IN_SCOPE`、
-最小`SCOPE_GUARD`、`ADJACENT_RISK`或`OUT_OF_SCOPE`。若處置會提高claim、acceptance level、
-release rigor、system boundary、authority、writable surface或external effects，必須停在明示的
-scope-change checkpoint。嚴重finding仍應揭露，但severity本身不能修改任務授權。
+| 開發情境 | 先用哪個技能 | 團隊能核對的結果 |
+| --- | --- | --- |
+| 測試都過了，畫面偶爾顯示舊資料 | [除錯與狀態追蹤](skills/engineering-debugging/SKILL.md) | 觸發錯誤的操作順序，以及寫入舊資料的位置 |
+| 「匯出目前清單」每個人理解不同 | [規格與驗收](skills/engineering-specification/SKILL.md) | 一份範例輸入、預期檔案及禁止匯出的欄位 |
+| API 和介面分頭做，合起來卻不能用 | [PMO 協作](skills/pmo-stance/SKILL.md)與[進度看板](skills/engineering-pm-dashboard/SKILL.md) | 共用的錯誤格式、各自負責的檔案及整合驗收人 |
+| 每輪審查都只多找出一個問題 | [整批程式碼審查](skills/batch-complete-independent-review/SKILL.md) | 依根因整理的發現、重現步驟及尚未檢查的路徑 |
+| 同一類事故一再發生 | [事故回歸](skills/incident-to-regression/SKILL.md) | 去識別化的事件序列與能攔下同類錯誤的測試 |
 
-**Assurance 必須依風險局部化並保持比例。** 每個實質finding都要在第一個受影響的effect
-boundary記錄 **consequence × estimated frequency**、可逆性／containment與證據信心。高後果的
-authority、security、privacy、irreversible、cutover、rollback或delivery effect在效果發生前
-fail closed；可證明為低後果、低頻率且可逆的residual則可採 **bounded fail-open**，保留證據與
-repair trigger，不污染整個candidate、不另開full review，也不提高原授權claim。
+[選一個情境，複製可直接使用的提示詞 →](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#problems)
 
-## 日常開發怎麼選工具
+## 先試一個會漏掉的錯誤
 
-| 要解決的問題 | 建議起點 |
-| --- | --- |
-| 同一批資料的問題都已知 | 一次跑完批次檢查，保留可重播的程式 |
-| 需要持續追問同一份 JSON | 在可用的 Node REPL 重用已解析的資料，檔案變更後重新載入 |
-| 跨檔追查呼叫關係 | 有現成索引時先用 CodeGraph，再回原始碼和測試核對 |
-| 工作還在跑 | 先沿用原本的等待機制，可能遺失結果時才加監督器 |
-| 評估是否分工 | 先比較直接完成的成本，保留關聯欄位和原始證據位置 |
+使用者先選 A，再選 B。兩次請求都成功了，畫面卻不一定停在 B。只測每次請求的結果，就會漏掉「哪一次回應最後改了畫面」。
 
-詳見[工具選用指南](docs/tool-selection.md)與[常駐 JS 範例](skills/programmatic-tool-composition/references/resident.md)。
-PMO 依當前主機政策區分工作代理、顧問和獨立審查者。模型換代時重新確認可用路徑與推理強度，舊分數不能取代最新的可用性檢查。
+| 回應抵達順序 | 收到回應就寫入 | 核對最新請求編號再寫入 |
+| --- | --- | --- |
+| A → B | B | B |
+| B → A | A，蓋掉使用者最後的選擇 | B |
 
-## 這套工具解決什麼
+**[在瀏覽器切換回應順序](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#demo)**，不需要帳號、模型或專案權限。這是可檢查[原始碼](docs/assets/site.js)的模擬範例。
 
-- 把「先想清楚」落成可觀察行為、non-goals、失敗語意與可證偽 acceptance，而不是只寫
-  一份大計畫；實質機制還要先列出複雜度、authority、recovery 與 failure-state 成本。
-- 把 implementation、debugging、review、readiness judgment 與 incident regression 分開，
-  避免一個 skill 偷渡另一個 skill 的權限或結論。
-- 用跨階段anti-scope-drift guard讓finding與驗證深度受已授權claim約束，同時保留owner明示
-  scope amendment後的直接路徑。
-- 對具有多個可獨立失敗環節、且integration回饋昂貴的composite seam，條件式採用unit-first：
-  先證明各link與contract-relevant failure class，再測composition boundary，最後才驗證低層
-  無法代表的native或lifecycle行為。
-- 對陌生OS/provider/runtime primitive先做最小、無live effect的constructibility probe，再
-  凍結廣泛protocol或formal matrix；specification、delivery、same-cause retry與full-review
-  wave 都要先訂出次數上限。用完就停止該機制，其他已授權的工作可繼續。
-- 長任務綁定toolkit version與canonical commit；規則變更只能明示rebind或重啟new task，禁止
-  session內silent policy mixing。
-- 對 TOCTOU、ABA、PID/handle reuse、replacement cleanup、rollback ownership 等時序問題，
-  要求 forbidden trace、linearization point、stable capability/CAS 與精準 interleaving test。
-- 把 WAL 當最小可恢復地圖；Canvas、CodeGraph、AAR、knowledge graph 與模型 worker 都是
-  可選增強，不是權威或品質證明。
-- 長任務可選用 [canon orchestration profile](workflows/specify-implement-review-drill.md)：
-  以無狀態 transition guard 鎖住產品承諾與目標終態，用五個邏輯責任視角、兩個有預算的
-  loop 與 shadow specification reopen 協作，並把 core、每個 host seam、per-target release
-  與 overall verdict 分開，避免中途里程碑或單一平台 PASS 冒充完成。
-- 每個 toolkit-owned skill 都內建 upstream improvement protocol：發現實質缺口時，整理
-  public-safe evidence、精確 patch 與判別性 eval；有 GitHub 寫入授權才開 draft PR，否則
-  提供 PR-ready packet 並明確詢問是否代為提交。
-
-## 分類
-
-| 類別 | Skills |
-| --- | --- |
-| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `engineering-pm-dashboard`, `pmo-stance`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
-| Assurance | `canon-engineering-disciplines` |
-| Navigation / composition | `codegraph-first-navigation`, `programmatic-tool-composition` |
-| Windows / Codex adapters | `long-run-supervisor`, `codex-app-mcp-update` |
-| Explicit provider adapter | `claude-independent-review` |
-
-用 [`$pmo-stance`](skills/pmo-stance/SKILL.md) 協調工程交付。主 agent 負責整合與驗收，
-Baton 判斷是否值得派工。已准入的路由有可比較資料時，可用離線 Pareto 評分輔助選擇。
-人工選擇可指定路由，也可沿用當前主機的角色預設。
-
-完整 trigger、non-trigger、implicit policy 與 canonical owner 在
-[`catalog/skills.json`](catalog/skills.json) 與 [`docs/taxonomy.md`](docs/taxonomy.md)。
-
-## 狀態機排查與優化
-
-載入本版 `engineering-debugging` 後，可用提示詞 hook `@state-audit` 啟動顯性及隱性狀態機
-排查。流程追蹤狀態 owner、旗標、數量、時序、恢復、送單或其他副作用與 UI 投影，依功能、
-正確性、效能及排錯價值評估方案。維持現有設計也可以是有證據支持的結果。
+在有類似畫面且已載入技能的專案中，可以試這段提示詞。
 
 ```text
-@state-audit 找出這個專案的顯性及隱性狀態機，評估優化方案，實作有依據的本機調整，
-驗證受影響流程，最後整理實際改變的運作邏輯。
+@state-audit 使用者先選 A 再選 B，B 的回應先到。
+請沿著請求編號、狀態寫入和畫面更新追查，找出舊回應可能覆蓋新選擇的位置。
+列出能重現問題的步驟，以及修正後應通過的測試。先不要改檔。
 ```
 
-若只需要盤點，可在請求中寫明「只盤點與評估」。也可使用 `$engineering-debugging` 加上
-同一請求。這個入口屬於 skill 的提示詞約定，host 需先發現本版 skill。詳細流程見
-[狀態機排查與優化](skills/engineering-debugging/references/state-machine-audit.md)。
+`@state-audit` 是 [engineering-debugging 的提示詞約定](skills/engineering-debugging/references/state-machine-audit.md)。可以只要求盤點，也可以明確授權修正。若要判斷能否交付，再用[測試與完整性檢查](skills/completeness-and-test-synthesis/SKILL.md)對照真實操作。
 
-## Host-native 安裝
+## 如何安裝
 
-依 host 使用原生 distribution surface：Codex App 安裝 repo plugin；Hermes Agent 把 managed
-profile 安裝到 `~/.hermes/skills`，或用 `hermes skills install` 安裝單一獨立 skill；其他
-Agent Skills-compatible harness 優先用 native manager，否則才用 standalone profile installer。
-plugin cache 與 installed projection 都不是 source。完整指令、conflict migration、update identity
-與 fresh-context proof 見 [`docs/installation.md`](docs/installation.md)。
+以下使用 `main` 的原始碼。新版 PMO、看板和常駐 JavaScript 範例請從這裡取得。[v0.6.0 發行包](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0) 保留當時的內容。
 
-若環境已有同名 loose skills，先保留它們，利用本 toolkit 的新 skill 驗證 plugin 已被新
-task 載入，再依 [`docs/migration.md`](docs/migration.md) 做可恢復的逐項切換。不要用 `Force`
-覆蓋未知修改。
+```sh
+git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+cd smart-agentic-engineering-toolkit
+```
 
-## 外部整合
+### Codex App
 
-`baton-fanout-skill` 仍由原 repo 擁有，toolkit 只 pin integration；Context Canvas、
-Understand Anything 與 AAR 也維持各自 canonical owner。詳見
-[`docs/integrations.md`](docs/integrations.md)。Superpowers 僅是比較資料，不會重新啟用其
-mandatory bootstrap/TDD/worktree/fan-out chain。
+需要支援外掛的 Codex CLI。在剛下載的目錄中執行以下指令，透過單一外掛取得 17 個技能。
+
+```sh
+codex plugin marketplace add .
+codex plugin add smart-agentic-engineering-toolkit@smart-agentic-engineering-toolkit
+codex plugin list
+```
+
+確認來源指向這份本機目錄，保留該目錄。重新啟動桌面 App，在新任務試用上面的案例。已安裝舊版本或同名技能時，請先看[更新與衝突處理](docs/migration.md)。
+
+### Hermes Agent
+
+以下示範預設設定檔，使用 Python 3.11 以上和 POSIX shell。使用其他設定檔時請換成對應目錄。先預覽 11 個核心技能的變更。
+
+```sh
+sh scripts/install.sh "$HOME/.hermes/skills" core
+```
+
+確認沒有衝突後再套用，接著開啟新工作階段驗證。
+
+```sh
+sh scripts/install.sh "$HOME/.hermes/skills" core --apply
+hermes skills list --source local --enabled-only
+```
+
+其他相容工具的安裝方式、個別技能和選用套件，請見[完整安裝說明](docs/installation.md)與[安裝組合](profiles)。
+
+## 在日常開發中使用
+
+- **同一批資料要追問好幾次**。已知的問題可以批次跑完。資料穩定、環境允許時，可以在常駐 Node REPL 透過[快照讀取工具](skills/programmatic-tool-composition/references/resident.md)重用已解析的 JSON 或 JSONL。來源變更或工作階段重設後，重新載入並核對。[工具選用指南](docs/tool-selection.md)
+- **想讓多個代理分工**。明確要求 PMO 模式，先釐清共用介面和驗收責任。主代理保留整合權。[離線路由工具](skills/pmo-stance/references/route-selection.md)只比較呼叫端提供的角色、可用模型與限制，不會自行呼叫模型。
+- **需要控制工作範圍**。新發現要另外判斷是否在授權範圍內。可逆的小變更採聚焦檢查，涉及權限、隱私或不可逆操作時，先取得對應證據與授權。小修改可以直接完成。[技能選用與停止條件](docs/taxonomy.md)
 
 ## 驗證與貢獻
 
-執行：
-
-```powershell
+```sh
 python -m pip install --editable ".[dev]"
-python scripts/validate_toolkit.py
+python scripts/validate_toolkit.py --release
 python -m pytest -q
 ```
 
-貢獻前請讀 [`CONTRIBUTING.md`](CONTRIBUTING.md)。尤其不要直接修改 installed skill 或
-plugin cache；修正應落在 canonical source，並包含能區分修正前後的 activation、
-non-activation 或 workflow eval。
+[技能清單](catalog/skills.json) · [測試案例](evals/README.md) · [選用整合](docs/integrations.md) · [更新紀錄](CHANGELOG.md) · [貢獻指南](CONTRIBUTING.md)
 
-## 狀態與限制
-
-0.6.0 新增 @state-audit 提示詞 hook，沿用 engineering-debugging 提供顯性及隱性狀態機的排查、方案評估、已授權優化及運作邏輯報告。既有 63-case baseline 保留，新增 13 個 supplemental 靜態契約案例。source tests、安裝契約與 fresh-host 行為證據分別揭露，使用時由 host 先發現本版 skill。
+請在原始碼庫改善技能，並附一個能看出差異的例子，例如什麼情況應介入、什麼情況直接完成即可。

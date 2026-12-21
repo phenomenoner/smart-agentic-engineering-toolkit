@@ -1,4 +1,4 @@
-# Product specification 0.6.0
+# Smart Agentic Engineering Toolkit specification
 
 The optional `@state-audit` prompt hook routes explicit and implicit state-machine investigation
 through `engineering-debugging`. It supports proactive inventories without a known failure, assesses
@@ -7,12 +7,12 @@ changes when implementation is authorized. Inventory-only requests retain their 
 An evidence-backed no-change decision is valid. The hook is a skill-level prompt convention for a
 host that has discovered this skill version.
 
-Status: release candidate until the matching `v0.6.0` Git tag and GitHub Release pass remote
-readback.
-
-Machine-readable `released` status marks frozen versioned source and changelog identity; it does not
-prove external publication. Source checks, fresh-task behavior, CI, the Git tag, the GitHub Release,
-and remote readback remain separate, non-substitutable acceptance evidence.
+The [v0.6.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0)
+preserves the original package. Changes under [Unreleased](../CHANGELOG.md#unreleased) are available
+from the current source checkout. A machine-readable `released` status identifies the versioned
+baseline. Verify publication against the remote tag and release assets. Source checks, fresh-task
+behavior, CI, the Git tag, the GitHub Release, and remote readback remain separate,
+non-substitutable acceptance evidence.
 
 ## Outcome
 
@@ -77,8 +77,8 @@ conditional guard and routes unresolved design back to it.
 
 ## Owned scope
 
-The 16 owned skills and their profile, trigger policy, and source mode are authoritative in
-`catalog/skills.json`. External components are authoritative in `dependencies/*.json`. Product,
+The [skill catalog](../catalog/skills.json) lists the owned skills, profiles, trigger policies
+and source modes. External components are described in `dependencies/*.json`. Product,
 domain, official/system, runtime-state, cache, receipt, and private evidence material is excluded.
 
 ## Acceptance

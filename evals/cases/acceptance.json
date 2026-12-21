@@ -650,13 +650,13 @@
     }
   ],
   "sourceHashes": {
-    "productSpecification": "d1ee7382651bdf81a5388a241fb8fe9602ff30c868a8cb1a8712039d5cba8f9c",
+    "productSpecification": "31198f649e044a62b5b58782c6b33e397c0d796dd5bc7707062561834d3ce019",
     "catalog": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
   },
   "frozenInputs": [
     {
       "name": "docs/product-specification.md",
-      "sha256": "d1ee7382651bdf81a5388a241fb8fe9602ff30c868a8cb1a8712039d5cba8f9c"
+      "sha256": "31198f649e044a62b5b58782c6b33e397c0d796dd5bc7707062561834d3ce019"
     },
     {
       "name": "catalog/skills.json",

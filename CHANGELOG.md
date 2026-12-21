@@ -4,6 +4,9 @@ All notable changes are documented here. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+- Explore five engineering scenarios in the bilingual guide. Reverse two responses in a
+  browser demo to see how a passing test can miss a stale user interface.
+
 - Distinguish one-shot batches, persistent Node analysis and bounded multi-tool reads.
   Report omitted inputs and tool failures. Prefer native waits for reliable sessions.
 - Intersect PMO candidates with current role permissions and live model availability.
