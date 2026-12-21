@@ -171,8 +171,8 @@
     },
     {
       "path": "evals/cases/engineering-pm-dashboard.json",
-      "length": 2709,
-      "sha256": "d81a8767b5323b68d8e99a2d81b49731510e65f6ca2042a3433167b7d5917523"
+      "length": 2637,
+      "sha256": "beee9376917a7a192edf55e73670b2f54ffc61167116e42259fc3a6a891db280"
     },
     {
       "path": "evals/cases/incremental-release-progression.json",
@@ -491,13 +491,13 @@
     },
     {
       "path": "skills/engineering-pm-dashboard/SKILL.md",
-      "length": 4966,
-      "sha256": "20a3f2d34c4ff44249fdb75241c22fb8fd65982e53154bd62a91bc16485529d7"
+      "length": 4929,
+      "sha256": "9b303a94a1922fd012c21ed0c47ac0555bda584f54c6f01fe99f1966d9829c5f"
     },
     {
       "path": "skills/engineering-pm-dashboard/agents/openai.yaml",
-      "length": 296,
-      "sha256": "f8871f0ab723e77fe5f00c5386a669627e1f141b40a34c3f1bfd14550448d9a3"
+      "length": 290,
+      "sha256": "0392aebdc39010b6e3c758221c7d3c106c2aebc9c8acf10f2840a73b78b87d03"
     },
     {
       "path": "skills/engineering-specification/SKILL.md",
