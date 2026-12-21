@@ -77,6 +77,8 @@ def test_guide_and_readme_match_distribution(language):
 
     catalog = json.loads((ROOT / "catalog/skills.json").read_text(encoding="utf-8"))
     core = json.loads((ROOT / "profiles/core.json").read_text(encoding="utf-8"))
+    version = catalog["toolkitVersion"]
+    assert toolkit["version"] == version
     prefix = REPO + "/blob/main/skills/"
     assert {ref for ref in guide.links if ref.startswith(prefix)} == {
         f"{prefix}{item['name']}/SKILL.md" for item in catalog["skills"]
@@ -84,6 +86,8 @@ def test_guide_and_readme_match_distribution(language):
     readme = ROOT / ("README.en.md" if language == "en" else "README.md")
     for text in (source, readme.read_text(encoding="utf-8")):
         assert url in text
+        assert f"{REPO}/releases/tag/v{version}" in text
+        assert f"git clone --branch v{version} {REPO}.git" in text
         assert re.search(rf"\b{len(catalog['skills'])} (?:個|(?:\w+ )*skills\b)", text, re.IGNORECASE)
         assert re.search(rf"\b{len(core['skills'])} (?:個核心技能|core skills\b)", text)
         assert "codex plugin marketplace add ." in text

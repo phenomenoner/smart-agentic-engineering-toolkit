@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import tomllib
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
 import pytest
@@ -38,6 +39,29 @@ def codes(errors: list[dict[str, str]]) -> set[str]:
 
 def test_repository_candidate_is_valid() -> None:
     assert validate_toolkit(ROOT) == []
+
+
+def test_release_identifiers_match_the_toolkit_manifest() -> None:
+    def load(path: Path):
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    version = load(ROOT / "manifest/toolkit.json")["toolkitVersion"]
+    assert validate_toolkit_module.TOOLKIT_VERSION == version
+    assert load(ROOT / ".codex-plugin/plugin.json")["version"] == version
+    package = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert package["project"]["version"] == version
+    for path in [
+        ROOT / "catalog/skills.json",
+        ROOT / "manifest/provenance.json",
+        ROOT / "manifest/public-lock.json",
+        ROOT / "evals/cases/acceptance.json",
+        *(ROOT / "profiles").glob("*.json"),
+        *(ROOT / "dependencies").glob("*.json"),
+    ]:
+        assert load(path)["toolkitVersion"] == version, path
+    instructions = (ROOT / "docs/installation.md").read_text(encoding="utf-8")
+    assert f"smart-agentic-engineering-toolkit-{version}.zip" in instructions
+    assert f"git clone --branch v{version} " in instructions
 
 
 def test_ignored_paths_are_not_statted(monkeypatch) -> None:

@@ -17,14 +17,27 @@ Do not project the same toolkit-owned skill through multiple routes in one host.
 
 ## Codex App plugin
 
-Start in a local checkout. If you already have one, skip the clone and open its root directory.
+Use the [v0.7.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.7.0) for a pinned installation. Download
+`smart-agentic-engineering-toolkit-0.7.0.zip` and `SHA256SUMS.txt` into the same folder.
+Compare the ZIP's SHA-256 digest with the entry in the checksum file before extracting it.
+
+```powershell
+Get-FileHash ./smart-agentic-engineering-toolkit-0.7.0.zip -Algorithm SHA256
+Get-Content ./SHA256SUMS.txt
+```
+
+On Linux, run `sha256sum -c SHA256SUMS.txt` in that folder. If the digest differs, stop.
+Open the extracted `smart-agentic-engineering-toolkit-0.7.0` directory. Keep it in a stable
+location while Codex uses it as a local marketplace.
+
+Another option is to check out the matching Git tag.
 
 ```sh
-git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+git clone --branch v0.7.0 https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
 cd smart-agentic-engineering-toolkit
 ```
 
-The default branch includes changes under development. For a pinned installation, check out the reviewed commit or corresponding release tag first. From the repository root, register this checkout as a local marketplace and install its plugin.
+From the root of the extracted package or Git checkout, register the local marketplace and install its plugin. Use these commands for a first installation.
 
 ```powershell
 codex plugin marketplace add .
@@ -35,7 +48,16 @@ Confirm the configured source with `codex plugin list`, fully restart Codex Desk
 
 For a long task, record the exact toolkit version and canonical commit it loaded. Do not silently mix rules from another cached or newly released version into accepted task history. Adopt changed workflow rules through an explicit rebind checkpoint, or install/restart and verify them in a new task.
 
-For an update, move the local checkout to the intended exact gated commit or its corresponding tag, confirm that no local edits would be overwritten, reinstall the plugin, restart the app, and verify from a new task. Release plugin versions change when bytes change; local development builds should replace a single `+codex.<cachebuster>` suffix rather than stacking suffixes.
+When updating, check `codex plugin list` and `codex plugin marketplace list` first. Keep a
+recoverable copy of the previous source. For a clean Git checkout in the same directory, fetch
+the tags, switch to the selected tag, then run the plugin add command again. Preserve local edits.
+
+If an existing local marketplace points to a different directory, confirm that it contains only
+this plugin and that the old source is available for rollback. Remove just that marketplace
+registration with `codex plugin marketplace remove smart-agentic-engineering-toolkit`, then register
+the new directory and install as above. To roll back, repeat the switch from the previous source
+directory. After either change, verify the version and path, restart Codex Desktop and exercise
+one changed behavior in a fresh task.
 
 ## Hermes Agent native skills
 

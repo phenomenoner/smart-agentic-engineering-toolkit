@@ -4,7 +4,7 @@ description: Use explicitly to coordinate an engineering outcome in PMO stance, 
 license: MIT
 metadata:
   version: "0.2.0"
-  toolkit-version: "0.6.0"
+  toolkit-version: "0.7.0"
   toolkit-phase: "coordination"
   toolkit-contribution-protocol: "v1"
 ---

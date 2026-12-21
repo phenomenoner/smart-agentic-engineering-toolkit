@@ -3,7 +3,7 @@ name: long-run-supervisor
 description: Supervise an authorized PowerShell process only when a normal wait risks losing output, recovery is ambiguous, or several owned process receipts need coordination. Skip for duration alone and native agents.
 license: MIT
 metadata:
-  toolkit-version: "0.6.0"
+  toolkit-version: "0.7.0"
   toolkit-phase: "windows-execution"
   toolkit-contribution-protocol: "v1"
 ---

@@ -3,7 +3,7 @@ name: programmatic-tool-composition
 description: Choose a batch, persistent Node REPL or bounded read-only tool composition for engineering data analysis. Use for repeated questions about one snapshot or reducing independent reads. Skip simple lookups, writes and native waits.
 license: MIT
 metadata:
-  toolkit-version: "0.6.0"
+  toolkit-version: "0.7.0"
   toolkit-phase: "codex-optimization"
   toolkit-contribution-protocol: "v1"
 ---

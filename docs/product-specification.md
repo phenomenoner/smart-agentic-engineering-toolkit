@@ -7,9 +7,9 @@ changes when implementation is authorized. Inventory-only requests retain their 
 An evidence-backed no-change decision is valid. The hook is a skill-level prompt convention for a
 host that has discovered this skill version.
 
-The [v0.6.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0)
-preserves the original package. Changes under [Unreleased](../CHANGELOG.md#unreleased) are available
-from the current source checkout. A machine-readable `released` status identifies the versioned
+The [v0.7.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.7.0)
+includes the PMO and dashboard skills and the reusable data reader. Changes after this version
+appear under [Unreleased](../CHANGELOG.md#unreleased). A machine-readable `released` status identifies the versioned
 baseline. Verify publication against the remote tag and release assets. Source checks, fresh-task
 behavior, CI, the Git tag, the GitHub Release, and remote readback remain separate,
 non-substitutable acceptance evidence.
@@ -113,4 +113,6 @@ not alter or upgrade the frozen baseline's behavior evidence. Version 0.4.0 adds
 `evals/cases/unit-first-composite-seams.json`; source tests do not turn any supplemental `NOT_RUN`
 host cases into behavioral proof. Version 0.5.0 adds
 `evals/cases/proportional-risk-and-bounded-loops.json`; it remains static-contract-only until fresh
-host executions bind observable outputs and prohibited effects.
+host executions bind observable outputs and prohibited effects. Version 0.6.0 added the state
+machine audit examples. Version 0.7.0 adds supplemental PMO, dashboard and tool selection cases
+under the same evidence rules.

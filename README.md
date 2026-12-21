@@ -41,10 +41,10 @@
 
 ## 如何安裝
 
-以下使用 `main` 的原始碼。新版 PMO、看板和常駐 JavaScript 範例請從這裡取得。[v0.6.0 發行包](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0) 保留當時的內容。
+[下載 v0.7.0 正式版](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.7.0)，用同頁的 `SHA256SUMS.txt` 核對 ZIP，解壓縮後進入資料夾。也可以用 Git 取得同一版。
 
 ```sh
-git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+git clone --branch v0.7.0 https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
 cd smart-agentic-engineering-toolkit
 ```
 

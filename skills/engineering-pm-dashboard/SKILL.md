@@ -4,7 +4,7 @@ description: Create or update an engineering project roadmap dashboard with stab
 license: MIT
 metadata:
   version: "0.1.0"
-  toolkit-version: "0.6.0"
+  toolkit-version: "0.7.0"
   toolkit-phase: "planning"
   toolkit-contribution-protocol: "v1"
 ---
