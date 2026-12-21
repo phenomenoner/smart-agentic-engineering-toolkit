@@ -91,6 +91,9 @@ process ownership and output behavior match the task.
 ## Continuation and boundaries
 
 A live session, heartbeat or notification does not guarantee a later model turn.
+Keep an awaited operation attached until its result is consumed. A notification can report
+completion, but it cannot resume the agent after a final reply. After an interruption, reconcile
+the original task ID and receipt on the next authorized turn before starting more work.
 Keep working on independent tasks while a run is healthy. Resume the original handle when
 its output is needed. Do not use nested CLI workers, restart another session, or create a
 schedule to simulate a native wait. Native agents belong to the collaboration host.
@@ -99,9 +102,8 @@ the precise remaining uncertainty.
 
 ## Optional idle-only fan-in
 
-Use a shared watcher only when the main agent has no useful independent work. Do not arm it while analysis, repairs, review preparation, or other progress can continue. Bind already-started tasks into one immutable generation:
-
-Treat this as a work-conserving scheduling rule:
+Use a shared watcher only when the main agent has no useful independent work. Bind already-started
+tasks into one immutable generation.
 
 1. Start only the long tasks already justified by the active work.
 2. Continue every independent main-agent action that can materially advance the objective without those results.
@@ -120,7 +122,10 @@ $watch = & $supervisor -Action CreateWatchSet `
   -CompletedExitCode 0
 ```
 
-Attach exactly one blocking `WaitMany` call and keep its result in the same awaited outer call. If that execution yields a stable cell ID, continue only that exact cell with the long-window rule above. `AnyTerminal` returns all receipts visible when any member reaches completion, failure, stall, deadline, or interruption. `FailFastAll` returns immediately for any non-completed attention receipt, stays silent while only some members have completed, and returns `all_completed` when every member completes.
+If the wait yields a stable cell ID, resume that same cell. `AnyTerminal` returns all receipts
+visible when any member completes, fails, stalls, reaches its deadline or is interrupted.
+`FailFastAll` returns immediately when any member needs attention. Otherwise it stays silent
+until every member completes and then returns `all_completed`.
 
 After processing an event, acknowledge its exact stable ID:
 
@@ -130,9 +135,13 @@ After processing an event, acknowledge its exact stable ID:
   -EventId $event.eventId
 ```
 
-Add or remove members only by creating the next generation with `-PreviousWatchSetDirectory`; acknowledgement and cursor continuity are mandatory. If useful main-agent work resumes, do not re-arm until the agent is idle again. Events are exactly-once-ish: one stable event may be delivered more than once before acknowledgement, but acknowledged generations require re-arm and do not intentionally redeliver.
+To add or remove members, acknowledge the current event and create the next generation with
+`-PreviousWatchSetDirectory` to carry forward the cursor. Re-arm only when the agent is idle
+again. The same event can arrive more than once before acknowledgement. Use its stable ID
+to avoid repeating work.
 
-`PollMany` is a one-snapshot transport-recovery action. It emits nothing and exits `0` while the generation is healthy. Never wrap it in a caller-side loop. Goal is optional and never drives `PollMany`, `WaitMany`, local timer calls, or no-work turns.
+`PollMany` takes one recovery snapshot after a transport failure. It emits nothing and exits
+`0` while the generation is healthy. Never wrap it in a caller-side loop.
 
 ## Interrupt safely
 

@@ -631,13 +631,13 @@
     },
     {
       "path": "skills/long-run-supervisor/SKILL.md",
-      "length": 10555,
-      "sha256": "2204716faa50fefe8b563f90c63d3b8a082ad36df8ddf26d99ac1f29a1c812a1"
+      "length": 10328,
+      "sha256": "67d2a51224e6bf08d69c09de8910535083bb21a7b6ffe6f42b24f2accf1ed29d"
     },
     {
       "path": "skills/long-run-supervisor/agents/openai.yaml",
-      "length": 319,
-      "sha256": "19eea94067c72a1de1862bd430c4acbcf3aa4f730c31cbdccb9b990dc274b922"
+      "length": 354,
+      "sha256": "77d795d05ec2ff9a21b461575289795ca1b802bd809d23704b14db7b2d2c795e"
     },
     {
       "path": "skills/long-run-supervisor/scripts/long-run-supervisor.ps1",
@@ -676,8 +676,8 @@
     },
     {
       "path": "skills/long-run-supervisor/tests/wake-only-transport-contract.ps1",
-      "length": 2825,
-      "sha256": "c06a586731642205047e1561d37e4d8a77aee8132b6a1c8f84cb20ed0ac887bb"
+      "length": 2751,
+      "sha256": "45a83efaaf2a7363762d933787b20b956d2aeca746b849bc8304000d98073ec4"
     },
     {
       "path": "skills/pmo-stance/SKILL.md",

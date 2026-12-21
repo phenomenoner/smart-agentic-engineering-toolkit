@@ -1,7 +1,7 @@
 interface:
   display_name: "Long-Run Supervisor"
   short_description: "Recover output and track owned PowerShell processes"
-  default_prompt: "Use $long-run-supervisor only if a direct wait cannot retain the required evidence. Preserve the same operation on transport yield."
+  default_prompt: "Use $long-run-supervisor for lost output, uncertain recovery or multiple owned processes. Prefer a native wait when reliable. Resume the same operation after a yield."
 
 policy:
   allow_implicit_invocation: true
