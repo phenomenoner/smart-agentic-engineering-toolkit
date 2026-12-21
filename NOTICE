@@ -14,3 +14,10 @@ Design research consulted the following projects without making their workflow m
 
 No distinctive external source text, template, fixture, or script is intentionally copied unless a
 file-level provenance entry and applicable license notice identify it.
+
+The project guide includes two font subsets licensed under the SIL Open Font License 1.1:
+
+- Space Grotesk, distributed by Fontsource (docs/assets/space-grotesk-OFL.txt).
+- Noto Sans TC, served by Google Fonts (docs/assets/noto-tc-OFL.txt).
+
+The field kit illustration was generated for this project using OpenAI image generation.

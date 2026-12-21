@@ -5,71 +5,49 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $skillRoot = Split-Path -Parent $PSScriptRoot
-$skillDocument = Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'SKILL.md')
-$agentMetadata = Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'agents\openai.yaml')
+$skill = (Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'SKILL.md')) -replace '\s+', ' '
+$metadata = Get-Content -Raw -LiteralPath (Join-Path $skillRoot 'agents/openai.yaml')
 
-foreach ($requiredText in @(
-    '## Keep same-turn continuation inside one execution cell',
-    'while (result.session_id !== undefined)',
-    'tools.write_stdin',
-    'await functions.wait',
-    'Never fire-and-forget this continuation',
-    'Do not use the default short continuation window',
-    'If the turn emits `final`, the cell is not a wake',
-    '## Native collaboration fan-in',
-    'Never build a short `wait_agent` loop',
-    '## Codex App deferred terminal delivery',
-    '`notify` is deferred delivery',
-    'must continue that exact cell',
-    'Do not switch that cell to `notify`',
-    'manufacture liveness with timer calls',
-    '## Choose the continuation owner',
-    'The supervisor owns process observation only',
-    'Use Goal mode for a durable multi-hour or multi-day objective',
-    'Use a same-chat heartbeat automation only when the user asks',
-    'valid waiting mechanism',
-    'Pause or stop the Goal through',
-    'automatic resume and zero idle',
-    '## Do not bridge into an App-owned task out of process',
-    'runtime `thread.status` is process-local',
-    'it cannot prove exactly-once continuation',
-    'never spend Goal turns checking supervisor state',
-    'not an event bridge',
-    '## Transport-yield fallback',
-    'same-cell path described above',
-    'On a later user message or separately authorized continuation',
-    '-Action Poll -TaskDirectory $launch.taskDirectory -CompletedExitCode 0',
-    '## Optional idle-only fan-in',
-    'only when the main agent has no useful independent work',
-    'one immutable generation',
-    '-Action WaitMany',
-    '-Action AckWatchEvent',
-    '`AnyTerminal`',
-    '`FailFastAll`',
-    'Goal is optional and never drives',
-    'leave the tasks running without caller observation'
-)) {
-    if (-not $skillDocument.Contains($requiredText, [StringComparison]::Ordinal)) {
-        throw "Wake-only transport contract is missing: $requiredText"
+# Runtime tests cover the processes and receipts. Keep the routing and recovery guidance
+# aligned with those contracts across line wrapping, section moves and host API changes.
+$rules = [ordered]@{
+    'supervision trigger'   = @('losing output', 'recovery is ambiguous', 'owned process receipts')
+    'direct path'           = @('reliable native wait', 'Never wrap a native subagent', 'mailbox or wait primitive directly')
+    'single launch'         = @('-Action Start -CommandFile', 'Do not relaunch a command whose outcome is unknown')
+    'transport yield'       = @('continue that same handle', 'transport interval from a process deadline')
+    'bounded observation'   = @('finite observation budget', 'Exhaustion ends observation only')
+    'wait and readback'     = @('-Action Wait -TaskDirectory', "child's terminal receipt", 'check the expected output')
+    'lost observer'         = @('-Action Poll', 'no prior wait is still attached', 'Preserve uncertain outcomes')
+    'turn boundary'         = @('cannot resume the agent after a final reply', 'original task ID and receipt', 'next authorized turn')
+    'no artificial wake'    = @('Do not use nested CLI workers', 'schedule to simulate a native wait')
+    'idle fan-in'           = @('only when the main agent has no useful independent work', 'one immutable generation')
+    'shared wait'           = @('-Action CreateWatchSet', '-Action WaitMany', 'AnyTerminal', 'FailFastAll', 'all_completed')
+    'event recovery'        = @('-Action AckWatchEvent', '-EventId $event.eventId', '-PreviousWatchSetDirectory', 'stable ID')
+    'single snapshot'       = @('PollMany', 'Never wrap it in a caller-side loop')
+}
+$missing = foreach ($rule in $rules.GetEnumerator()) {
+    foreach ($fragment in $rule.Value) {
+        if (-not $skill.Contains($fragment, [StringComparison]::OrdinalIgnoreCase)) {
+            "$($rule.Key) lacks '$fragment'"
+        }
     }
 }
-
-foreach ($requiredText in @(
+foreach ($fragment in @(
     '$long-run-supervisor',
-    'Start plus Wait',
-    'one calibrated blocking call',
-    'native wait_agent directly',
-    'only after useful work is exhausted',
-    'never promise post-final wake',
+    'native wait',
+    'same operation',
     'allow_implicit_invocation: true'
 )) {
-    if (-not $agentMetadata.Contains($requiredText, [StringComparison]::Ordinal)) {
-        throw "Agent metadata is stale: $requiredText"
+    if (-not $metadata.Contains($fragment, [StringComparison]::Ordinal)) {
+        $missing = @($missing) + "Agent metadata lacks '$fragment'"
     }
+}
+if ($missing) {
+    throw ($missing -join [Environment]::NewLine)
 }
 
 [pscustomobject]@{
-    codexAppNotifyContract = 'passed'
+    guidanceContracts = $rules.Count
     transportResumeFallbackContract = 'passed'
     metadata = 'current'
 } | ConvertTo-Json -Compress

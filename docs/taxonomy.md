@@ -14,6 +14,8 @@ ordinary or formal review -> batch-complete-independent-review
 readiness/evidence gap -> completeness-and-test-synthesis
 stable incident -> incident-to-regression
 long or interrupted work -> engineering-wal
+coordination and integration ownership -> pmo-stance
+roadmap, dependencies and delivery evidence -> engineering-pm-dashboard
 temporal check-then-mutate seam -> specify-temporal-ownership
 material skill learning -> evolve-engineering-toolkit
 ```
@@ -37,8 +39,8 @@ catalog row, or mandatory lifecycle is created.
 When a new finding appears, severity does not make it new scope. `engineering-specification` owns the
 detailed `IN_SCOPE` / `SCOPE_GUARD` / `ADJACENT_RISK` / `OUT_OF_SCOPE` decision and the material
 scope-change checkpoint. Implementation, diagnosis, review, and evidence skills carry only short
-guards at the point where they could absorb or escalate work. This does not create a seventeenth
-skill, universal finding registry, or mandatory checkpoint for an explicit in-scope change.
+guards at the point where they could absorb or escalate work. Scope classification stays in
+the existing skills. Explicit in-scope changes can proceed without a new checkpoint or registry.
 
 Risk disposition is also cross-lifecycle and **does not create a new skill**. No new persistent risk registry
 is introduced. The observing owner records the

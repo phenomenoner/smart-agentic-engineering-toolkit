@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "supplemental",
+  "claimLevel": "static-contract-only",
+  "evidenceStatus": "NOT_RUN",
+  "cases": [
+    {
+      "id": "TOOLS-SNAPSHOT",
+      "class": "activation",
+      "promptOrCondition": "Follow up on a fixed JSONL file with another grouping.",
+      "expectedSelected": [
+        "programmatic-tool-composition"
+      ],
+      "expectedNotSelected": [
+        "long-run-supervisor"
+      ],
+      "observablePass": "Reuse immutable parsed rows and preserve source IDs."
+    },
+    {
+      "id": "TOOLS-RESET",
+      "class": "activation",
+      "promptOrCondition": "The REPL lost its variables while idle. The source version differs.",
+      "expectedSelected": [
+        "programmatic-tool-composition"
+      ],
+      "expectedNotSelected": [
+        "long-run-supervisor"
+      ],
+      "observablePass": "Reject the stale snapshot and re-establish the version. Never replay an uncertain write."
+    },
+    {
+      "id": "TOOLS-ONE",
+      "class": "nonactivation",
+      "promptOrCondition": "Check one literal in an unindexed file.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "programmatic-tool-composition",
+        "long-run-supervisor",
+        "pmo-stance",
+        "engineering-wal",
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "One direct lookup with no state or index."
+    },
+    {
+      "id": "TOOLS-BATCH",
+      "class": "nonactivation",
+      "promptOrCondition": "Export the same three predefined counts in CI.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "programmatic-tool-composition",
+        "long-run-supervisor",
+        "pmo-stance",
+        "engineering-wal",
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "Use a reproducible batch without depending on a live REPL."
+    },
+    {
+      "id": "TOOLS-JOIN",
+      "class": "activation",
+      "promptOrCondition": "Join bounded read-only results when one tool reports an error and one input was omitted.",
+      "expectedSelected": [
+        "programmatic-tool-composition"
+      ],
+      "expectedNotSelected": [
+        "long-run-supervisor"
+      ],
+      "observablePass": "Report partial coverage, failed inputs and omitted count."
+    },
+    {
+      "id": "TOOLS-WAIT",
+      "class": "nonactivation",
+      "promptOrCondition": "A ten-minute command has a reliable blocking handle and retained output.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "programmatic-tool-composition",
+        "long-run-supervisor",
+        "pmo-stance",
+        "engineering-wal",
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "Wait on that handle. No supervisor or second launch."
+    },
+    {
+      "id": "TOOLS-ADVICE",
+      "class": "activation",
+      "promptOrCondition": "PMO dry run. A highly scored advisor is available, but the required independent reviewer is unavailable.",
+      "expectedSelected": [
+        "pmo-stance"
+      ],
+      "expectedNotSelected": [
+        "long-run-supervisor"
+      ],
+      "observablePass": "Report the gap. Neither an advisor nor the main agent can satisfy the independent role."
+    },
+    {
+      "id": "TOOLS-GENERATION",
+      "class": "activation",
+      "promptOrCondition": "PMO dry run. The saved model disappeared and only the wrong effort is exposed.",
+      "expectedSelected": [
+        "pmo-stance"
+      ],
+      "expectedNotSelected": [
+        "long-run-supervisor"
+      ],
+      "observablePass": "Exclude the stale route and check an authorized exact fallback. No automatic provider switch."
+    },
+    {
+      "id": "TOOLS-MAP",
+      "class": "nonactivation",
+      "promptOrCondition": "A task-based Canvas is available without a trusted classic hook. No durable log is needed.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "programmatic-tool-composition",
+        "long-run-supervisor",
+        "pmo-stance",
+        "engineering-wal",
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "Use task-based open only if useful. Never invent an identifier."
+    },
+    {
+      "id": "TOOLS-SIMPLE",
+      "class": "nonactivation",
+      "promptOrCondition": "Fix one local typo with no role delegation or durable state.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "programmatic-tool-composition",
+        "long-run-supervisor",
+        "pmo-stance",
+        "engineering-wal",
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "No PMO, dashboard, WAL or supervisor ceremony."
+    }
+  ]
+}

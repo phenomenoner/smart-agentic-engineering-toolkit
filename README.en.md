@@ -1,126 +1,97 @@
 # Smart Agentic Engineering Toolkit
 
-Version 0.6.0 adds the optional `@state-audit` prompt hook under `engineering-debugging` for
-investigating and optimizing explicit and implicit state machines. Evaluate functional outcomes,
-correctness, performance and diagnosability, then carry through authorized changes. An
-evidence-backed no-change decision is valid. The host must first discover this skill version.
+[繁體中文](README.md) · English　　[Live example](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/#demo) · [Install](docs/installation.md) · [Skill directory](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/#skills) · [MIT](LICENSE)
+
+[![The code is in. Can it ship? Open the interactive guide.](docs/assets/share-en.png)](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/)
+
+**Smart Agentic Engineering Toolkit is an open-source collection of 17 Agent Skills for Codex, Hermes Agent and compatible coding assistants.** Developers can turn a bug report into a reproducible test. Engineering leads can see who owns integration, which behaviors were checked and what still needs a decision. Use each skill independently.
+
+## What can it help you do?
+
+| Problem | Start with | What to look for |
+| --- | --- | --- |
+| Tests pass, but the screen sometimes shows stale data | [Debugging](skills/engineering-debugging/SKILL.md) | The sequence that reproduces the bug and the write that caused it |
+| Two people interpret “export this list” differently | [Specification](skills/engineering-specification/SKILL.md) | Example input, expected output and fields that must stay private |
+| The API and UI pass separate tests but fail together | [PMO coordination](skills/pmo-stance/SKILL.md) and [the project dashboard](skills/engineering-pm-dashboard/SKILL.md) | One error contract, exclusive file ownership and an integration owner |
+| Each review uncovers one more version of the same issue | [Batch code review](skills/batch-complete-independent-review/SKILL.md) | Findings grouped by cause, reproduction steps and unchecked paths |
+| A production incident keeps coming back | [Incident to regression](skills/incident-to-regression/SKILL.md) | A redacted sequence of events and a test that catches a repeat failure |
+
+[Choose a problem and copy a prompt →](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/#problems)
+
+## Try a bug that passing tests miss
+
+A user opens A, then switches to B. Both requests succeed. An assertion on each response can pass even when the screen shows the wrong selection.
+
+| Responses arrive | Write every response | Check the latest request ID |
+| --- | --- | --- |
+| A → B | B | B |
+| B → A | A overwrites the latest selection | B |
+
+**[Reverse the response order in your browser](https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/#demo)**. This [small simulation](docs/assets/site.js) runs without a login, model or repository connection.
+
+In a project with a similar interface, try this prompt after your host has loaded the skill.
 
 ```text
-@state-audit Investigate this project's explicit and implicit state machines, assess options,
-implement justified local optimizations and report the verified operational changes.
+@state-audit A user selects A, then B. Response B arrives first.
+Trace request IDs, state writes and rendering. Find where a stale response could
+overwrite the latest selection. Give me a reproduction and a test for the fix.
+Leave files unchanged.
 ```
 
-For inventory only, say so in the request. Hosts can also use `$engineering-debugging` with the
-same request. This is a portable prompt convention. The maintained procedure is in
-[state-machine investigation and optimization](skills/engineering-debugging/references/state-machine-audit.md).
-
-[繁體中文](README.md)
-
-A public collection of focused, testable, and evolvable software-engineering skills. It captures a
-practical workflow without imposing one mandatory methodology on every task.
-
-The recommended path is: specify when uncertainty warrants it, implement, review, then close an
-evidence gap or turn an incident into a drill until the claim is supported or a real stop condition
-is reached. A task may enter directly at diagnosis, implementation, review, or incident conversion.
-A small edit does not automatically need a plan, WAL, worktree, subagent, or full test suite.
-
-When a specification would introduce a material mechanism, it explicitly asks “Do we really need
-this to make things happen?” and “Is there a simpler and more direct way?” It separates the
-observable outcome/invariant from a mechanism proxy and checks deletion, manual operation,
-embedding or decision-time computation, and existing platform primitives before adding new state.
-This is a conditional brake; an already clear small contract stays on the direct path.
-
-**A new finding is not new scope.** Classify it against the authorized deliverable and claim before
-acting: `IN_SCOPE`, minimum `SCOPE_GUARD`, `ADJACENT_RISK`, or `OUT_OF_SCOPE`. Any response that
-raises the claim, acceptance level, release rigor, system boundary, authority, writable surface, or
-external effects stops at an explicit scope-change checkpoint. A severe finding remains visible, but
-severity alone cannot amend the task.
-
-**Assurance is risk-local and proportional.** Classify a material finding at its first affected
-effect boundary by **consequence × estimated frequency**, reversibility or containment, and evidence
-confidence. Fail closed before a high-consequence authority, security, privacy, irreversible,
-cutover, rollback, or delivery effect. A supported low-consequence, low-frequency, reversible
-residual may use **bounded fail-open** with evidence and a repair trigger; it does not contaminate the
-whole candidate, summon another full review, or raise the authorized claim.
-
-## What it adds
-
-- Behavioral specifications with observable acceptance, non-goals, failure semantics, and a
-  falsification plan instead of document ceremony, including the complexity, authority, recovery,
-  and failure-state cost of a retained material mechanism.
-- Separate skills for implementation, debugging, review, readiness judgment, and incident-derived
-  regression so that one task class does not silently claim another's authority.
-- A cross-lifecycle anti-scope-drift guard that keeps findings and verification proportional to the
-  authorized claim while preserving explicit owner-approved amendments.
-- A conditional unit-first ladder for costly composite seams: prove each independently failing link
-  and contract-relevant failure class, then composition boundaries, then only the native or
-  lifecycle behavior lower tiers cannot represent.
-- A constructibility-before-formalization brake for unfamiliar OS/provider/runtime primitives, plus
-  numeric specification, delivery, same-cause retry, and full-review wave limits. An unchanged third
-  same-cause attempt stops instead of receiving another successor name or reviewer.
-- Policy binding for long tasks: pin the toolkit version and canonical commit; changed rules require
-  an explicit rebind checkpoint or a restarted new task, never silent mid-task mixing.
-- Temporal ownership design for TOCTOU, ABA, PID or handle reuse, replacement cleanup, and rollback,
-  including forbidden traces, linearization points, stable capabilities or CAS, and exact
-  interleaving tests.
-- WAL as the minimum durable resume map. Canvas, CodeGraph, AAR, knowledge graphs, and model workers
-  remain optional augmentations rather than proof or authority.
-- An optional [canon orchestration profile](workflows/specify-implement-review-drill.md) for long
-  tasks: freeze the product commitment and target terminal stage with a stateless transition guard,
-  coordinate five logical responsibility lenses through two budgeted loops and a shadow specification
-  reopen, and separate core, each host seam, per-target release, and overall readiness so a milestone
-  or one ready platform cannot masquerade as completion.
-- An upstream-improvement protocol in every owned skill: material learning becomes public-safe
-  evidence, an exact canonical patch, and a discriminating eval. A draft PR is opened only when the
-  active task authorizes GitHub writes; otherwise the agent returns a PR-ready packet and offers to
-  submit it.
-
-## Skill groups
-
-| Group | Skills |
-| --- | --- |
-| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
-| Assurance | `canon-engineering-disciplines` |
-| Navigation and composition | `codegraph-first-navigation`, `programmatic-tool-composition` |
-| Windows and Codex adapters | `long-run-supervisor`, `codex-app-mcp-update` |
-| Explicit provider adapter | `claude-independent-review` |
-
-See [`catalog/skills.json`](catalog/skills.json) and [`docs/taxonomy.md`](docs/taxonomy.md) for exact
-triggers, non-triggers, implicit-invocation policy, and canonical ownership.
+`@state-audit` is a [prompt convention in engineering-debugging](skills/engineering-debugging/references/state-machine-audit.md). Ask for an inventory or authorize a repair. For a readiness decision, [compare the tests with the user journey](skills/completeness-and-test-synthesis/SKILL.md).
 
 ## Host-native installation
 
-Use the host's native distribution surface: Codex App installs the repository as a plugin; Hermes
-Agent installs a managed profile under `~/.hermes/skills` or one independent skill through
-`hermes skills install`; another Agent Skills-compatible harness should use its native manager or
-the standalone profile installer. Never treat a plugin cache or installed projection as source.
-Exact commands, conflict handling, update identity, and fresh-context proof are in
-[`docs/installation.md`](docs/installation.md).
+Use the current `main` checkout for the PMO skill, project dashboard and persistent JavaScript example. The [v0.6.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0) preserves its original contents.
 
-If loose skills with the same names already exist, first keep them in place and prove the plugin by
-using a uniquely new skill in a fresh task. Then follow the recoverable, one-skill-at-a-time cutover
-in [`docs/migration.md`](docs/migration.md). Never use a generic force switch to overwrite unknown
-changes.
+```sh
+git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+cd smart-agentic-engineering-toolkit
+```
 
-## External integrations
+### Codex App
 
-`baton-fanout-skill` remains owned by its existing repository and is only pinned as an
-integration. Context Canvas, Understand Anything, and AAR also retain their own canonical owners.
-See [`docs/integrations.md`](docs/integrations.md). Superpowers is comparative material only; its
-mandatory bootstrap, TDD, worktree, fan-out, and reviewer chain are not reactivated.
+With a plugin-enabled Codex CLI, run these commands in the cloned directory. The plugin includes all 17 skills.
+
+```sh
+codex plugin marketplace add .
+codex plugin add smart-agentic-engineering-toolkit@smart-agentic-engineering-toolkit
+codex plugin list
+```
+
+Check that the marketplace points to this directory and keep the checkout in place. Restart the desktop app and try the example in a fresh task. If you already have a copy, review the [migration guide](docs/migration.md) first. Never treat a plugin cache or installed projection as source.
+
+### Hermes Agent
+
+Use Python 3.11+ and a POSIX shell. Replace the default skills path if you use a different Hermes profile. Preview the 11 core skills first.
+
+```sh
+sh scripts/install.sh "$HOME/.hermes/skills" core
+```
+
+Check for conflicts, then apply and verify in a fresh session.
+
+```sh
+sh scripts/install.sh "$HOME/.hermes/skills" core --apply
+hermes skills list --source local --enabled-only
+```
+
+See [installation and updates](docs/installation.md) and [profiles](profiles) for individual skills, optional tools and compatible hosts.
+
+## How the skills work together
+
+- **Exploring the same data over several questions?** Batch known checks. If the input stays stable and the host permits it, reuse parsed JSON or JSONL in a persistent Node REPL with the [snapshot reader](skills/programmatic-tool-composition/references/resident.md). Verify the source again after changes or resets. [Tool selection guide](docs/tool-selection.md)
+- **Coordinating multiple agents?** Ask for PMO stance to establish shared contracts and ownership. The main agent owns integration. The [offline route inspector](skills/pmo-stance/references/route-selection.md) compares the roles, available models and permissions you supply. It cannot dispatch agents.
+- **Keeping a change focused?** [A new finding is not new scope](AGENTS.md). Choose checks by consequence × estimated frequency, reversibility and confidence. A bounded fail-open decision can leave a low-impact, reversible issue documented with a repair trigger. Permission, privacy and irreversible effects still require the appropriate authority and evidence. [Selection and stop conditions](docs/taxonomy.md)
 
 ## Validate and contribute
 
-```powershell
+```sh
 python -m pip install --editable ".[dev]"
-python scripts/validate_toolkit.py
+python scripts/validate_toolkit.py --release
 python -m pytest -q
 ```
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before proposing a change. Do not edit an installed skill
-or plugin cache. Change canonical source and include the activation, non-activation, or workflow eval
-that distinguishes the repair.
+[Skill catalog](catalog/skills.json) · [Evaluation cases](evals/README.md) · [Optional integrations](docs/integrations.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-## Claim boundary
-
-Version 0.6.0 adds the optional state-machine investigation and optimization route under engineering-debugging. The existing 63-case baseline is retained and 13 supplemental static contracts are added. Source checks, installation contracts and fresh-host behavior evidence are reported separately.
+When improving a skill, include a case that shows the difference. A useful example might demonstrate when the skill should activate or when a direct edit is enough.

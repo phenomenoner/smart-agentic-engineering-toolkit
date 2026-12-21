@@ -157,7 +157,8 @@ def test_repository_guidance_exposes_the_rule_without_a_new_skill() -> None:
     assert "engineering-specification" in taxonomy
     assert "scope-change checkpoint" in taxonomy
     normalized_taxonomy = " ".join(taxonomy.lower().split())
-    assert "does not create a seventeenth skill" in normalized_taxonomy
+    assert "scope classification stays in the existing skills" in normalized_taxonomy
+    assert "proceed without a new checkpoint or registry" in normalized_taxonomy
     assert "Material findings receive scope classification" in product_spec
 
 

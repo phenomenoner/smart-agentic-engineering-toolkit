@@ -1,6 +1,6 @@
 ---
 name: batch-complete-independent-review
-description: Review code and engineering changes without stopping at the first blocker. Use lightweight finding-oriented mode for an ordinary code, diff, patch, or pull-request review. Use the formal hash-bound fixed-point gate only for an explicitly independent, final, release, migration, or pre-cutover review, a project-mandated gate, or recurring reviews that keep discovering sibling blockers one round at a time. Do not trigger merely because implementation work occurred.
+description: Review code and engineering changes without stopping at the first blocker. Use lightweight finding-oriented mode for an ordinary code, diff, patch, or pull-request review. Use the formal hash-bound fixed-point gate only for an explicitly independent, release, migration, or pre-cutover review, a project-mandated gate, or recurring reviews that keep discovering sibling blockers one round at a time. Do not trigger merely because implementation work occurred.
 license: MIT
 metadata:
   version: "0.4.0"
@@ -41,7 +41,7 @@ release or cutover authorization.
 ### Formal independent gate
 
 Use the remaining hash-bound protocol only when the request or project contract
-needs an independent/final/release/migration/pre-cutover decision, or when a
+needs an independent, release, migration or pre-cutover decision, or when a
 recurring sibling-blocker pattern makes fixed-point coverage materially useful.
 Do not use formal artifacts merely to make an ordinary review look rigorous.
 
@@ -95,12 +95,11 @@ canonical owner; review only challenges the decision and its evidence.
   reviewer loop for every code change.
 - Invoke `baton-fanout-skill` before dispatching any subagent. Let Baton own
   worker count, model/effort routing, context minimization, and write ownership.
-- Never route independent review through Luna. Use the lowest independent lane shown capable of the
-  decision. In a Codex runtime exposing the GPT-5.6 family, high-consequence authority, security,
-  privacy, irreversible release, rollback, delivery, or cutover judgment uses at least
-  `gpt-5.6-sol` at `high` effort, or a clearly stronger exposed lane. A lower-consequence explicit
-  review does not inherit that floor merely from the word `final`. The live runtime schema remains
-  authoritative, and the main agent retains synthesis and release judgment.
+- Require a distinct qualified reviewer on the current host's authorized review route.
+  Never route independent review through Luna. A worker, advisor or main-agent self-check
+  cannot satisfy independence. Confirm actual model, effort, access and isolation.
+  Use only an eligible review fallback. If unavailable, record the review gap.
+  The word `final` alone never selects this gate.
 - Apply `completeness-and-test-synthesis` when its narrower readiness,
   recurring-regression, lifecycle, or evidence-gap triggers apply. Do not load
   it solely because an ordinary review is underway.
@@ -133,13 +132,17 @@ Start with one primary reviewer using the counterfactual fixed-point pass.
 Never add a reviewer merely because a concurrency slot is free. One
 well-supported blocker blocks; do not use majority vote.
 
-Before binding, declare integer limits in the review plan. The direct defaults are
+Before binding, declare integer limits in the review plan. Only this formal gate uses
 `maxFullReviewWaves: 1`, `maxSameCauseAttempts: 2`, `maxPrimaryReviewers: 1`, and
 `maxNarrowAuditors: 0` or `1`. `maxPrimaryReviewers: 2` is valid only for L3 with a non-empty
 high-consequence `secondBlindReason`; `maxFullReviewWaves: 2` requires an
 `additionalWaveReason`. The plan binds `waveOrdinal` and `sameCauseAttemptOrdinal` within their
 ceilings; no field may authorize a third primary reviewer or unchanged third same-cause attempt.
 The binder rejects a formal plan with absent, non-numeric, or over-limit budgets.
+These limits prevent repeated review of an unchanged blocker. Count the first attempt.
+Do not spend a second attempt unless new evidence could change the judgment. Preserve the
+unresolved finding, affected claim and smallest distinguishing check. A new reviewer or
+renamed wave does not reset the count. Continue unrelated authorized work.
 
 Read [references/protocol.md](references/protocol.md) for risk classification,
 the fixed-point algorithm, matrix construction, escalation, and invalidation.
@@ -227,7 +230,7 @@ Require this loop:
    postcondition completeness.
 9. Reopen only the dependent cells when an attack changes a blocking finding,
    acceptance-critical assumption, required evidence tier, or cell disposition and budget remains.
-   An unchanged third attempt is prohibited; the same-cause signature must change before reactivation.
+   Within the two-attempt review protocol only, an unchanged third attempt is prohibited; the same-cause signature must change before reactivation.
    Stop `BLOCKED` or `INCOMPLETE` and require a
    changed architecture, bounded constructibility probe, or owner decision before reactivation.
    `stable: true` is valid only after all required risk-local attacks and reopen obligations close.

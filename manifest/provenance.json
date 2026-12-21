@@ -36,6 +36,18 @@
       "modifications": "initial contribution and retirement protocol plus a new-surface necessity and complexity brake"
     },
     {
+      "name": "engineering-pm-dashboard",
+      "origin": "project-authored, informed by an existing project roadmap and dashboard pattern",
+      "license": "MIT",
+      "modifications": "generalized stable roadmap IDs, dependency validation, evidence-backed acceptance, local overlay and bounded verification"
+    },
+    {
+      "name": "pmo-stance",
+      "origin": "project-authored for this toolkit; routing design informed by agent-orchestration-routing at 0ed303d0f597ba0b57e816bf2279b4f5f58dfcff",
+      "license": "MIT",
+      "modifications": "explicit PMO entrypoint with host-owned routing policy, conditional offline Pareto ranking, manual selection within admitted routes, and a project-authored optional local SQLite agent board"
+    },
+    {
       "name": "batch-complete-independent-review",
       "origin": "phenomenoner/Chatgpt-Codex-App-Plus",
       "observedSourceCommit": "706381e25f7b1f7177e16706e3fe31787c28c692",

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 agent skills for debugging, review & delivery | Smart Agentic Engineering Toolkit</title>
+  <meta name="description" content="Smart Agentic Engineering Toolkit gives Codex and Hermes Agent users 17 engineering skills. Try prompts for debugging, scoping, code review, and regression tests.">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/">
+  <link rel="alternate" hreflang="en" href="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/">
+  <link rel="alternate" hreflang="x-default" href="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/">
+  <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+  <link rel="preload" href="../assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Smart Agentic Engineering Toolkit">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_TW">
+  <meta property="og:title" content="17 agent skills for debugging, review & delivery | Smart Agentic Engineering Toolkit">
+  <meta property="og:description" content="Smart Agentic Engineering Toolkit gives Codex and Hermes Agent users 17 engineering skills. Try prompts for debugging, scoping, code review, and regression tests.">
+  <meta property="og:url" content="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/">
+  <meta property="og:image" content="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/assets/share-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Engineering kit with code, verification and branching modules">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="17 agent skills for debugging, review & delivery | Smart Agentic Engineering Toolkit">
+  <meta name="twitter:description" content="Smart Agentic Engineering Toolkit gives Codex and Hermes Agent users 17 engineering skills. Try prompts for debugging, scoping, code review, and regression tests.">
+  <meta name="twitter:image" content="https://phenomenoner.github.io/smart-agentic-engineering-toolkit/assets/share-en.png">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/#page",
+      "url": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/en/",
+      "name": "17 agent skills for debugging, review & delivery | Smart Agentic Engineering Toolkit",
+      "inLanguage": "en",
+      "description": "Smart Agentic Engineering Toolkit gives Codex and Hermes Agent users 17 engineering skills. Try prompts for debugging, scoping, code review, and regression tests.",
+      "mainEntity": {
+        "@id": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#toolkit"
+      },
+      "image": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/assets/share-en.png"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/#toolkit",
+      "name": "Smart Agentic Engineering Toolkit",
+      "url": "https://phenomenoner.github.io/smart-agentic-engineering-toolkit/",
+      "codeRepository": "https://github.com/phenomenoner/smart-agentic-engineering-toolkit",
+      "description": "Smart Agentic Engineering Toolkit gives Codex and Hermes Agent users 17 engineering skills. Try prompts for debugging, scoping, code review, and regression tests.",
+      "license": "https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/LICENSE",
+      "programmingLanguage": [
+        "Python",
+        "JavaScript",
+        "PowerShell"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "phenomenoner",
+        "url": "https://github.com/phenomenoner"
+      },
+      "inLanguage": [
+        "en",
+        "zh-Hant"
+      ],
+      "isAccessibleForFree": true
+    }
+  ]
+}</script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap head">
+    <a class="brand" href="#top" aria-label="Smart Agentic Engineering Toolkit"><img width="40" height="40" alt="" src="../assets/mark.svg"><span>Smart Agentic<br>Engineering Toolkit</span></a>
+    <nav id="nav" aria-label="Main navigation"><a href="#problems">Use cases</a><a href="#demo">Live example</a><a href="#skills">Skills</a><a href="#install">Install</a></nav>
+    <div class="head-end">
+      <a class="language" data-language href="../" hreflang="zh-Hant" lang="zh-Hant-TW"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>繁體中文</a>
+      <a class="repo" href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit">GitHub <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button hidden class="menu" data-menu aria-expanded="false" aria-controls="nav" aria-label="Navigation menu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap hero">
+    <div class="intro">
+      <h1>The code is in.<br>Can it ship<span>?</span></h1>
+      <p>Smart Agentic Engineering Toolkit brings 17 open-source skills to Codex and Hermes Agent. Developers can reproduce a bug and test the fix. Leads can see what passed and what still needs a decision.</p>
+      <div class="actions">
+        <a class="btn primary" href="#problems">Find your use case<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+        <a class="btn outline" href="#install"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5l7 7-7 7m9-1h7"/></svg>Install the toolkit</a>
+      </div>
+    </div>
+    <figure class="kit">
+      <i aria-hidden="true"></i>
+      <img src="../assets/field-kit.webp" width="1402" height="1122" fetchpriority="high" alt="An open field kit with modules for code, verification and coordination">
+      <figcaption><span>SAET</span><b></b>17 engineering skills</figcaption>
+    </figure>
+  </div>
+  <section id="problems" class="problems block">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>What’s getting in the way?</h2>
+        <p>Pick a problem, copy the prompt and check the result against the acceptance criteria.</p>
+      </div>
+      <div class="casebook switcher">
+        <div class="choices" aria-label="Use cases">
+          <a href="#debug"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0v5a5 5 0 0 1-10 0Zm0 1h10M12 11v9M9 6 6 3m9 3 3-3M7 12H3m14 0h4M7 8 4 6m13 2 3-2M7 16l-4 3m14-3 4 3"/></svg><span>Tests pass, but the screen is stale</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#scope"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h12l4 4v12H4ZM8 9h3m-3 4h8m-8 4h5"/></svg><span>One request, different interpretations</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#ownership"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 7v10m2-5h5a5 5 0 0 0 5-5m-5 5a5 5 0 0 1 5 5M5 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg><span>Several owners, no integration check</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#review"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5M7 10l2.5 2.5L14 8"/></svg><span>Every review finds one more issue</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a href="#regression"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v6l3 2"/></svg><span>The same incident keeps coming back</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="cases">
+          <article id="debug" class="case panel">
+            <h3>Tests pass, but the screen is stale</h3>
+            <p>A user switches from A to B and sees A again. Each request passes in isolation. The missing test is about which response writes last.</p>
+            <div class="prompt">
+              <blockquote>Reproduce a switch from A to B. Resolve B first, then A. Trace the write that brings A back. Propose the smallest fix and a test that catches the bug. Leave files unchanged.</blockquote>
+              <div class="prompt-end">
+                <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-debugging/SKILL.md">engineering-debugging <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy prompt</span></button>
+              </div>
+            </div>
+            <div class="expected"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><div><strong>What to verify</strong><p>Resolve the requests in either order. B must stay visible. Show the test failing on the old code.</p></div></div>
+          </article>
+          <article id="scope" class="case panel">
+            <h3>One request, different interpretations</h3>
+            <p>“Export the list” could mean the visible page or every matching row. The difference changes permissions, performance and test cases.</p>
+            <div class="prompt">
+              <blockquote>Turn “export the current list” into acceptance examples. Cover filters, sort order, column permissions and an empty result. Flag decisions that need my input. No implementation yet.</blockquote>
+              <div class="prompt-end">
+                <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-specification/SKILL.md">engineering-specification <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy prompt</span></button>
+              </div>
+            </div>
+            <div class="expected"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><div><strong>What to verify</strong><p>Show the input and the expected file contents. Identify excluded fields and unresolved choices.</p></div></div>
+          </article>
+          <article id="ownership" class="case panel">
+            <h3>Several owners, no integration check</h3>
+            <p>The API, UI and tests have owners. If they assume different error formats, all three changes can look finished while the feature fails.</p>
+            <div class="prompt">
+              <blockquote>Use PMO stance to plan this API change. Define the error contract, independent tasks, exclusive file ownership and the person responsible for the integration check. Do not dispatch agents.</blockquote>
+              <div class="prompt-end">
+                <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/pmo-stance/SKILL.md">pmo-stance <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy prompt</span></button>
+              </div>
+            </div>
+            <div class="expected"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><div><strong>What to verify</strong><p>Each edited file has a single owner. One integration owner checks the same error example across the API and the UI.</p></div></div>
+          </article>
+          <article id="review" class="case panel">
+            <h3>Every review finds one more issue</h3>
+            <p>An access check can appear in single-item, bulk and retry paths. Stopping at the first issue leaves the others for another round.</p>
+            <div class="prompt">
+              <blockquote>Review this permissions fix across single-item, bulk and retry paths. Group findings by cause. Include file locations, reproduction conditions and anything you could not inspect.</blockquote>
+              <div class="prompt-end">
+                <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/batch-complete-independent-review/SKILL.md">batch-complete-independent-review <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy prompt</span></button>
+              </div>
+            </div>
+            <div class="expected"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><div><strong>What to verify</strong><p>One actionable list, with impact and verification for each finding. Name any paths left unchecked.</p></div></div>
+          </article>
+          <article id="regression" class="case panel">
+            <h3>The same incident keeps coming back</h3>
+            <p>Catching an exception can hide a second write after a timeout. Preserve the event sequence so the next change gets tested against the original failure.</p>
+            <div class="prompt">
+              <blockquote>Turn this duplicate write after a timeout into a small, redacted regression fixture. Preserve event order and relationships. Define an assertion that fails before the fix and passes after it.</blockquote>
+              <div class="prompt-end">
+                <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/incident-to-regression/SKILL.md">incident-to-regression <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+                <button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy prompt</span></button>
+              </div>
+            </div>
+            <div class="expected"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><div><strong>What to verify</strong><p>Replay the successful write, missing acknowledgement and retry with synthetic data. Confirm there is only one result.</p></div></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="demo" class="demo block">
+    <div class="wrap split">
+      <div class="explain">
+        <h2>Two successes.<br>One stale screen.</h2>
+        <p>Open A, then switch to B. Both requests succeed. If A arrives last, writing every response overwrites B. A request ID lets the screen accept only the most recently issued request.</p>
+        <a class="text-link" href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/docs/assets/site.js">Inspect the example code <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="experiment">
+        <div class="control" hidden>
+          <strong>Which response arrives first?</strong>
+          <div class="order">
+            <button type="button" aria-pressed="false" data-first="A">A first</button>
+            <button type="button" aria-pressed="true" data-first="B">B first</button>
+          </div>
+        </div>
+        <div class="trace" aria-live="polite" aria-atomic="true">
+          <div><span>Selected</span><b>A <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg> B</b></div>
+          <div><span>Returned</span><b><span data-early>B</span> <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg> <span data-late>A</span></b></div>
+          <div class="actual" data-match="false"><span>Accept every response</span><b data-actual>A</b></div>
+          <div class="safe"><span>Check the request ID</span><b data-safe>B</b></div>
+          <p data-conclusion>The screen should show B. This order exposes the bug.</p>
+        </div>
+        <small>Simulated data in your browser. No repository access or model calls.</small>
+      </div>
+    </div>
+  </section>
+  <section id="skills" class="skills block">
+    <div class="wrap split">
+      <div class="explain">
+        <h2>Explore the skills</h2>
+        <p>Each skill works on its own. Open a group to read the instructions your agent receives.</p>
+        <a class="text-link" href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/docs/tool-selection.md">Tool selection guide <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="groups">
+        <details>
+          <summary>Specification & implementation<span>4</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-specification/SKILL.md">Turn a request into testable behavior<code>engineering-specification</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-implementation/SKILL.md">Implement and check an agreed change<code>engineering-implementation</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-debugging/SKILL.md">Reproduce failures and trace state changes<code>engineering-debugging</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/specify-temporal-ownership/SKILL.md">Check for ownership changes between a check and an action<code>specify-temporal-ownership</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Review & regression<span>4</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/completeness-and-test-synthesis/SKILL.md">Find gaps between tests and real user journeys<code>completeness-and-test-synthesis</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/batch-complete-independent-review/SKILL.md">Review related paths and group the findings<code>batch-complete-independent-review</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/incident-to-regression/SKILL.md">Turn incidents into repeatable tests<code>incident-to-regression</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/canon-engineering-disciplines/SKILL.md">Compare engineering methods for a system risk<code>canon-engineering-disciplines</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Coordination & delivery<span>3</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/pmo-stance/SKILL.md">Plan delegation and assign integration ownership<code>pmo-stance</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-pm-dashboard/SKILL.md">Show dependencies, blockers and acceptance status<code>engineering-pm-dashboard</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/engineering-wal/SKILL.md">Keep a working record across sessions<code>engineering-wal</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Data & tooling<span>3</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/programmatic-tool-composition/SKILL.md">Batch checks or reuse a verified snapshot<code>programmatic-tool-composition</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/codegraph-first-navigation/SKILL.md">Trace calls in an indexed codebase<code>codegraph-first-navigation</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/long-run-supervisor/SKILL.md">Preserve PowerShell output when recovery is uncertain<code>long-run-supervisor</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Integration & maintenance<span>3</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary>
+          <ul>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/codex-app-mcp-update/SKILL.md">Verify the plugin and running MCP server versions<code>codex-app-mcp-update</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/claude-independent-review/SKILL.md">Run an explicitly authorized read-only Claude Code review<code>claude-independent-review</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+            <li><a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/skills/evolve-engineering-toolkit/SKILL.md">Propose a skill improvement with a discriminating example<code>evolve-engineering-toolkit</code><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="install" class="install block">
+    <div class="wrap split">
+      <div class="explain">
+        <h2>Install the toolkit</h2>
+        <p>For a first install, get the current source from the main branch on GitHub. Check that your host supports Agent Skills. If you already have a copy, inspect it before installing another.</p>
+        <a class="text-link" href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/docs/installation.md">Installation and update guide <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="setup">
+        <div class="cmd"><div class="cmd-head"><span>Get the source</span><button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy commands</span></button></div><pre><code>git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+cd smart-agentic-engineering-toolkit</code></pre></div>
+        <div class="switcher">
+          <div class="choices" aria-label="Install target"><a href="#codex">Codex App</a><a href="#hermes">Hermes Agent</a></div>
+          <div id="codex" class="panel">
+            <h3>Codex App</h3>
+            <p>Run the plugin-enabled Codex CLI in the cloned directory to install all 17 skills.</p>
+            <div class="cmd"><div class="cmd-head"><span>Install the Codex plugin</span><button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy commands</span></button></div><pre><code>codex plugin marketplace add .
+codex plugin add smart-agentic-engineering-toolkit@smart-agentic-engineering-toolkit</code></pre></div>
+            <p>Check the source with <code>codex plugin list</code>. Restart the desktop app and try a prompt above in a fresh task.</p>
+          </div>
+          <div id="hermes" class="panel">
+            <h3>Hermes Agent</h3>
+            <p>Use Python 3.11+ and a POSIX shell. Replace the default target directory if you use a different Hermes profile.</p>
+            <div class="cmd"><div class="cmd-head"><span>Preview the 11 core skills</span><button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy commands</span></button></div><pre><code>sh scripts/install.sh "$HOME/.hermes/skills" core</code></pre></div>
+            <p>Apply only after confirming the preview has no conflicts.</p>
+            <div class="cmd"><div class="cmd-head"><span>Apply the core profile</span><button hidden type="button" data-copy><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg><span>Copy commands</span></button></div><pre><code>sh scripts/install.sh "$HOME/.hermes/skills" core --apply</code></pre></div>
+            <p>Check <code>hermes skills list --source local --enabled-only</code> and try a fresh session.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="faq block">
+    <div class="wrap split">
+      <h2>Common questions</h2>
+      <div>
+        <details><summary>Who is this toolkit for?<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Developers using coding agents can narrow a bug report and choose a test. Engineering leads can use the same example to agree on ownership, integration and acceptance.</p></details>
+        <details><summary>Do I need to run all 17 skills?<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>No. Make a small, well-understood edit directly. Select a skill when you need to diagnose a failure, clarify scope or verify a repair. Discovery and activation depend on your host.</p></details>
+        <details><summary>Will it switch my model or call an external service?<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>The PMO route inspector compares the candidates and role permissions you supply. It cannot dispatch an agent. External reviews, model services and code indexes require their own setup and permission.</p></details>
+        <details><summary>How do I know a fix works?<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Find a sequence that exposes the old behavior. Replay it with the same inputs after the change. Separate what you observed from paths you skipped and risks that remain.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a href="#top"><img src="../assets/mark.svg" width="30" height="30" alt="">Smart Agentic Engineering Toolkit</a>
+  <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/blob/main/LICENSE">MIT</a>
+  <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit/issues">Issues</a>
+  <a href="https://github.com/phenomenoner/smart-agentic-engineering-toolkit">GitHub <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></footer>
+<p class="notice" role="status"></p>
+</body>
+</html>

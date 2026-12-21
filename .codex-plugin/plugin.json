@@ -1,15 +1,15 @@
 {
   "name": "smart-agentic-engineering-toolkit",
   "version": "0.6.0",
-  "description": "Focused, evidence-driven engineering skills for specification, implementation, review, regression learning, orchestration, and Codex adapters.",
+  "description": "Agent Skills for debugging, code review, regression testing and engineering coordination. Reproduce the bug, test the fix and show what remains unchecked.",
   "author": {
     "name": "phenomenoner"
   },
   "skills": "./skills/",
   "interface": {
     "displayName": "Smart Agentic Engineering Toolkit",
-    "shortDescription": "Focused engineering workflows with evidence-bound stops",
-    "longDescription": "A curated collection of independently triggered skills for specifying material changes, diagnosing failures, investigating and optimizing explicit and implicit state machines, implementing bounded repairs, proving novel and costly seams before formal review, reviewing each effect boundary at risk-local proportional rigor, bounding retries and reviewer waves, preserving explicit policy identity, classifying scope-changing findings, converting incidents into regressions, and using host-native distribution routes. It avoids universal workflow ceremony and keeps authority, evidence, and external effects explicit.",
+    "shortDescription": "Reproduce bugs, test fixes and review changes with Codex",
+    "longDescription": "Pick a skill for the engineering problem in front of you. Trace a stale screen back to an out-of-order response, turn an incident into a regression test or agree on what an API change should do. Teams can assign ownership, review related paths together and see which checks still need evidence.",
     "developerName": "phenomenoner",
     "category": "Developer Tools",
     "capabilities": [

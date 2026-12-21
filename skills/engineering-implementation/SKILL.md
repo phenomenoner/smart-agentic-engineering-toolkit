@@ -129,11 +129,10 @@ equally discriminating.
 
 After the contracts, dependency order, and shared fixtures are stable, Baton may assign disjoint
 link tests, exact-path code generation, or low-judgment scouting to workers with exclusive ownership.
-An exposed native `gpt-5.6-luna` lane at `max` is eligible only for stable, bounded work whose result
-is cheap to falsify. Do not shell out to `codex exec` as a compatibility worker; the retired CLI
-Luna bridge is not an active fallback. Keep architecture, security, authority, release or cutover
-judgment, and independent review out of Luna; choose a proportionate capable native lane when such
-bounded high-cost judgment is independently delegated. Do not fan out an unresolved composition contract or a shared harness.
+Use the current host's admitted execution route. Treat a model or effort change as a new
+eligibility check. Never shell out to `codex exec` as a compatibility worker. Keep architecture,
+security, authority, release judgment and independent review separate from routine generation.
+Do not fan out an unresolved composition contract or a shared harness.
 The main agent owns dependency synthesis, the composed checks, shared verification, and the final
 claim.
 

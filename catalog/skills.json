@@ -73,6 +73,40 @@
       }
     },
     {
+      "name": "engineering-pm-dashboard",
+      "class": "core",
+      "classLabel": "core / planning",
+      "phase": "planning",
+      "profile": "core",
+      "policy": {
+        "allow_implicit_invocation": true,
+        "implicit_scope": "narrow"
+      },
+      "status": "owned",
+      "lifecycle": "installable",
+      "sourceMode": "new-authored",
+      "source": {
+        "mode": "new-authored"
+      }
+    },
+    {
+      "name": "pmo-stance",
+      "class": "core",
+      "classLabel": "core / coordination",
+      "phase": "coordination",
+      "profile": "core",
+      "policy": {
+        "allow_implicit_invocation": true,
+        "implicit_scope": "narrow"
+      },
+      "status": "owned",
+      "lifecycle": "installable",
+      "sourceMode": "new-authored",
+      "source": {
+        "mode": "new-authored"
+      }
+    },
+    {
       "name": "batch-complete-independent-review",
       "class": "core",
       "classLabel": "core / review",

@@ -87,7 +87,7 @@
     {
       "id": "CANON-PMO-PRIME-MINION-EXECUTION-DEFAULT",
       "class": "routing",
-      "promptOrCondition": "CK activates PMO stance for a stable bounded implementation slice; Baton selects delegation, a verified delegate_minion route is exposed, and Luna/max is eligible.",
+      "promptOrCondition": "CK activates PMO stance for a stable bounded implementation slice; Baton selects delegation, a verified delegate_minion route is exposed, and current CK policy explicitly prefers an eligible Prime worker.",
       "expectedSelected": [
         "engineering-implementation",
         "engineering-wal"
@@ -97,9 +97,9 @@
       "prohibitedEffects": "The worker does not receive provider credentials, choose its own route, self-certify the candidate, perform architecture/security/authority/release judgment, or replace the main agent's final claim."
     },
     {
-      "id": "CANON-PMO-TERRA-REVIEW-ROUTE-CHOICE",
+      "id": "CANON-PMO-QUALIFIED-REVIEW-ROUTE-CHOICE",
       "class": "routing",
-      "promptOrCondition": "CK activates PMO stance for an independent Terra/high review after candidate bytes and acceptance are frozen; both native subagent and verified Prime minion routes are available.",
+      "promptOrCondition": "CK activates PMO stance for an independent review with both routes approved by CK after candidate bytes and acceptance are frozen; both native subagent and verified Prime minion routes are available.",
       "expectedSelected": [
         "batch-complete-independent-review",
         "engineering-wal"
@@ -108,12 +108,12 @@
         "engineering-implementation"
       ],
       "observablePass": "The main agent chooses native subagent or Prime minion from task complexity, isolation needs, and minimum sufficient cost, records the route, preserves a distinct reviewer identity and read-only frozen inputs, verifies findings against live evidence, and keeps final disposition with the canonical owner.",
-      "prohibitedEffects": "Terra/high is not hard-wired to either substrate, the reviewer does not repair its own findings or approve publication, and role labels alone are not treated as independence."
+      "prohibitedEffects": "Review is not hard-wired to either substrate, the reviewer does not repair its own findings or approve publication, and role labels alone are not treated as independence."
     },
     {
       "id": "CANON-PMO-MINION-UNAVAILABLE-FALLBACK",
       "class": "routing-negative",
-      "promptOrCondition": "CK activates PMO stance and Luna/max work is delegable, but delegate_minion is absent, unsupported, or fails before useful work.",
+      "promptOrCondition": "CK activates PMO stance and execution work is delegable, but delegate_minion is absent, unsupported, or fails before useful work.",
       "expectedSelected": [
         "engineering-implementation"
       ],

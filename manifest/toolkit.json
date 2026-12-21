@@ -12,11 +12,13 @@
     "completeness-and-test-synthesis",
     "engineering-debugging",
     "engineering-implementation",
+    "engineering-pm-dashboard",
     "engineering-specification",
     "engineering-wal",
     "evolve-engineering-toolkit",
     "incident-to-regression",
     "long-run-supervisor",
+    "pmo-stance",
     "programmatic-tool-composition",
     "specify-temporal-ownership"
   ],

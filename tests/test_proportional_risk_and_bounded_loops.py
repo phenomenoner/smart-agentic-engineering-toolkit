@@ -120,7 +120,8 @@ def test_unbounded_review_and_reopen_rules_are_retired() -> None:
     assert "every assumption's reopened cells" not in protocol
     assert "same-cause retry limit" in review
     assert "full-review wave limit" in review
-    assert "An unchanged third attempt is prohibited" in review
+    assert "Within the two-attempt review protocol only" in review
+    assert "an unchanged third attempt is prohibited" in review
     assert "A third full reviewer is prohibited" in review
     assert "A third full reviewer is prohibited" in protocol
     assert "Trigger a third reviewer" not in review
@@ -145,6 +146,7 @@ def test_canon_activation_has_numeric_budgets_and_policy_binding() -> None:
         "toolkitVersion:",
         "toolkitCommit:",
         "bindingState:",
+        "do not override current host budgets",
         "specificationPasses: 2",
         "deliveryPasses: 2",
         "sameCauseRetries: 2",

@@ -13,7 +13,7 @@ def pmo_cases() -> dict[str, dict[str, object]]:
     return {case["id"]: case for case in payload["cases"] if case["id"].startswith("CANON-PMO-")}
 
 
-def test_pmo_luna_execution_defaults_to_verified_prime_minion() -> None:
+def test_pmo_explicit_ck_execution_defaults_to_verified_prime_minion() -> None:
     case = pmo_cases()["CANON-PMO-PRIME-MINION-EXECUTION-DEFAULT"]
     assert case["class"] == "routing"
     assert case["expectedSelected"] == ["engineering-implementation", "engineering-wal"]
@@ -26,8 +26,8 @@ def test_pmo_luna_execution_defaults_to_verified_prime_minion() -> None:
     assert "replace the main agent's final claim" in prohibited
 
 
-def test_pmo_terra_review_selects_subagent_or_minion_by_complexity() -> None:
-    case = pmo_cases()["CANON-PMO-TERRA-REVIEW-ROUTE-CHOICE"]
+def test_pmo_qualified_review_selects_subagent_or_minion_by_complexity() -> None:
+    case = pmo_cases()["CANON-PMO-QUALIFIED-REVIEW-ROUTE-CHOICE"]
     assert case["class"] == "routing"
     assert case["expectedSelected"] == ["batch-complete-independent-review", "engineering-wal"]
     assert case["expectedNotSelected"] == ["engineering-implementation"]

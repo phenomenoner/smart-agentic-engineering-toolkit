@@ -622,14 +622,11 @@ def test_release_status_and_changelog_heading_are_consistent() -> None:
         product_specification = (ROOT / "docs" / "product-specification.md").read_text(
             encoding="utf-8"
         )
-        assert (
-            f"Status: release candidate until the matching `v{version}` Git tag and GitHub Release "
-            "pass remote\nreadback."
-        ) in product_specification
-        assert (
-            "Machine-readable `released` status marks frozen versioned source and changelog "
-            "identity; it does not\nprove external publication."
-        ) in product_specification
+        product_specification = " ".join(product_specification.split())
+        assert f"/releases/tag/v{version})" in product_specification
+        assert "[Unreleased](../CHANGELOG.md#unreleased)" in product_specification
+        assert "`released` status identifies the versioned baseline" in product_specification
+        assert "Verify publication against the remote tag and release assets" in product_specification
         assert "separate, non-substitutable acceptance evidence" in product_specification
 
 

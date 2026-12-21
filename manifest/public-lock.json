@@ -11,13 +11,13 @@
     },
     {
       "path": ".codex-plugin/plugin.json",
-      "length": 1493,
-      "sha256": "f05e48fd6e677b695c25fee460a1aeb60e86ec943deb6e39bd40ea644bbee856"
+      "length": 1184,
+      "sha256": "82b66c623bc69ff420fa25fd2b0aae54ad74d824cd9d61afff804af1e8c59d4e"
     },
     {
       "path": ".gitattributes",
-      "length": 100,
-      "sha256": "45fc29ff7856ccae067a0371989cb094348df3699f5833f305f65c7159cde344"
+      "length": 115,
+      "sha256": "d2e1139d03bbe7cc56ce3c2a2869a4b378d55010a02e01fc0fd259aa0aed6a6f"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -31,13 +31,13 @@
     },
     {
       "path": "AGENTS.md",
-      "length": 5158,
-      "sha256": "d044ee446c8bd42f2063a8b3f4a07134f8cc912117b893f62c21268280f03a7b"
+      "length": 5170,
+      "sha256": "e07447bdb3f5f1a6df31b6587abc2d58ed055b93660f1cff964c71e1b031b7ae"
     },
     {
       "path": "CHANGELOG.md",
-      "length": 8443,
-      "sha256": "75c78d15bfe63b7a229cc99430814c0d6e549a63a4e99f87e9ceee5d4630839d"
+      "length": 9481,
+      "sha256": "d1aa40327b1ce3090a83bb9ea927e80f4563f96e0c985dda7826ada1efa066d0"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -51,18 +51,18 @@
     },
     {
       "path": "NOTICE",
-      "length": 891,
-      "sha256": "a78bb7b25f16a5ac5b0890d88e2867c9e03343d76d2adf7ac3074590f5cb059a"
+      "length": 1223,
+      "sha256": "658230ff81d09a73a8c8f4cf9967533016f46ba09c4ee810772747c5e46b5526"
     },
     {
       "path": "README.en.md",
-      "length": 8172,
-      "sha256": "e3f3fe842493f65c1f86483e71c87f2ceee2184d8abe9928db5b9a4bd293ee23"
+      "length": 6388,
+      "sha256": "1eefbf60d784ccb39c14b467b2caf8574d4e05f5a76fe407de16695808ba1cee"
     },
     {
       "path": "README.md",
-      "length": 7748,
-      "sha256": "febfd3da895244617d6513272b41f0952eddfe96937ffcea7199f3e9353afbbe"
+      "length": 6104,
+      "sha256": "b330367193c8c4df8d6f5f1df6115bdb704e832ac84466f5e1da85e400ace5dd"
     },
     {
       "path": "SECURITY.md",
@@ -71,8 +71,8 @@
     },
     {
       "path": "catalog/skills.json",
-      "length": 8828,
-      "sha256": "4db0f1fd12791971a0edd84183bc2fb6d588af0c8adb42d8af66730a4c0f5f24"
+      "length": 9674,
+      "sha256": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
     },
     {
       "path": "dependencies/adaptive-agent-runtime.json",
@@ -95,14 +95,79 @@
       "sha256": "9f004ae823feebb116d7675bbdeb364ffdd101e719bc4acfce21c4fe890c4cfd"
     },
     {
+      "path": "docs/.nojekyll",
+      "length": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
       "path": "docs/architecture.md",
       "length": 2713,
       "sha256": "816d73d8bd3f44f6e1a36731d7eedd870a84afbc3756a783bf7d3f1106db20ce"
     },
     {
+      "path": "docs/assets/field-kit.webp",
+      "length": 369086,
+      "sha256": "5dc8a774736a71dc7e37475dcb1324f0fb2a7f664dd6e4c709ec2880f6e3203e"
+    },
+    {
+      "path": "docs/assets/mark.svg",
+      "length": 256,
+      "sha256": "d75cb27db8c0bfc153a94cf63c2ad7019cf123ff951acad0b888de9b40e34f4c"
+    },
+    {
+      "path": "docs/assets/noto-tc-OFL.txt",
+      "length": 4314,
+      "sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "docs/assets/noto-tc-heading.woff2",
+      "length": 15032,
+      "sha256": "7c2ddf77f03c330f3f2b18ee13bf5457aa5847fcefb0a7b26786fcfe124d6634"
+    },
+    {
+      "path": "docs/assets/share-en.png",
+      "length": 272261,
+      "sha256": "8273aff555f3e8a236c7c9ae8a0ad4269e9f96e1a2a79c1130e062c17e069324"
+    },
+    {
+      "path": "docs/assets/share-zh.png",
+      "length": 278554,
+      "sha256": "048bc32a6bd51d4af6ac32ef3f83db0b4def8cde4f75a934e68d238edd911f80"
+    },
+    {
+      "path": "docs/assets/site.css",
+      "length": 14612,
+      "sha256": "33ec4fd24be50ccf1b115b27b6f560b529663185f89ca21c922d62190c122425"
+    },
+    {
+      "path": "docs/assets/site.js",
+      "length": 5672,
+      "sha256": "487ca31fe738632c1dbdb3a4ce63450aaf95b1b07cb5ed21eb900e182150e6b0"
+    },
+    {
+      "path": "docs/assets/space-grotesk-OFL.txt",
+      "length": 4401,
+      "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943"
+    },
+    {
+      "path": "docs/assets/space-grotesk.woff2",
+      "length": 22288,
+      "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+    },
+    {
       "path": "docs/contribution-protocol.md",
       "length": 1910,
       "sha256": "549103dbf05e304f620063fd9032e98bc533b52b63d7ce062b84c3651c06f7e6"
+    },
+    {
+      "path": "docs/en/index.html",
+      "length": 38419,
+      "sha256": "6c8aa72eb1c805eb30182299c113a5bd52e466192abeaa7a65a14ad6e1ecb392"
+    },
+    {
+      "path": "docs/index.html",
+      "length": 38636,
+      "sha256": "b8d4732d6289e1a941dc2bebb73ff0a7232ff747ced8eeebcc66435515d7236b"
     },
     {
       "path": "docs/influences-and-provenance.md",
@@ -111,13 +176,13 @@
     },
     {
       "path": "docs/installation.md",
-      "length": 8053,
-      "sha256": "7db6b5a1c40b6bff84d477ac0eb0cbdc0819fb2a17e223b65ad284e644e37145"
+      "length": 8234,
+      "sha256": "9b0040e7abcd52f5ad35556c47e022ec52425cd308cf351dc66d83414a95d1ee"
     },
     {
       "path": "docs/integrations.md",
-      "length": 2899,
-      "sha256": "aab224440afdbdb78cebbefe33f1b00161c671f37aa083e80ccbdc700b56353c"
+      "length": 2840,
+      "sha256": "a1c0d4714e16ef49d2cde9e40e3ffea5b8773d2b92dc681a72bb30cb2b644709"
     },
     {
       "path": "docs/migration.md",
@@ -126,8 +191,8 @@
     },
     {
       "path": "docs/product-specification.md",
-      "length": 8393,
-      "sha256": "c5b19c33f479cece6e65d34b503d6fe521ff2bdc8ab6667148a04f36896ff3e4"
+      "length": 8367,
+      "sha256": "31198f649e044a62b5b58782c6b33e397c0d796dd5bc7707062561834d3ce019"
     },
     {
       "path": "docs/retired-skills.md",
@@ -135,14 +200,24 @@
       "sha256": "0134fae41c9f4be165508a6ad4651668696bf5835fbb8ddec644fd1ff8aa14d9"
     },
     {
+      "path": "docs/sitemap.xml",
+      "length": 293,
+      "sha256": "d1166e094ec21dc453631cab011a70763ce1cb543ffd448fb1af23a650b38e74"
+    },
+    {
       "path": "docs/taxonomy.md",
-      "length": 4955,
-      "sha256": "da45b85c31fec8a0be104a19d4da8fa62eecacd041877ec9e7bb220d767f525b"
+      "length": 5080,
+      "sha256": "1716f4dd52d110473134e22eb38e9b6bd1a5ebed54520b8775f1d5a73b526583"
+    },
+    {
+      "path": "docs/tool-selection.md",
+      "length": 3424,
+      "sha256": "6f4315c5f25accaf3cf0a7cbc5a9930d2cf7d3044ee24e40691fb10128e05e51"
     },
     {
       "path": "evals/README.md",
-      "length": 6127,
-      "sha256": "04a2be20af17bcf88d8965b0bf1f7a42562172912baf9fa024d7f81a19dd6ed1"
+      "length": 6948,
+      "sha256": "0076ca9fa558f79ce195e4a273f20748a7b6b712ec7dbd0078ea2c42185ad9f6"
     },
     {
       "path": "evals/cases/acceptance-evidence-origin.json",
@@ -151,8 +226,8 @@
     },
     {
       "path": "evals/cases/acceptance.json",
-      "length": 25667,
-      "sha256": "45412c0f624c00f6eb9af7f331dee4a3ea03a445b5c71bcbce50679a5eecdf37"
+      "length": 25630,
+      "sha256": "10e5387b888de67afcbe5cc3ec41c11423c20d48eacaf4afe79cccb4e4d3859f"
     },
     {
       "path": "evals/cases/anti-scope-drift.json",
@@ -161,8 +236,13 @@
     },
     {
       "path": "evals/cases/canon-orchestration.json",
-      "length": 9874,
-      "sha256": "008d0c43b3c7e2b909c264926a6f8050a73a53bc2f821f47f36ccbfefc9c62be"
+      "length": 9937,
+      "sha256": "68a6a7304264956c141791533d166fb61a820edeeebe9aadedefd27f396669de"
+    },
+    {
+      "path": "evals/cases/engineering-pm-dashboard.json",
+      "length": 2637,
+      "sha256": "beee9376917a7a192edf55e73670b2f54ffc61167116e42259fc3a6a891db280"
     },
     {
       "path": "evals/cases/incremental-release-progression.json",
@@ -170,9 +250,14 @@
       "sha256": "9278e4e1dcf24b5abb80f1408061b9b630cf736b98ffaeffa468eb0c465a0b84"
     },
     {
+      "path": "evals/cases/pmo-stance.json",
+      "length": 2988,
+      "sha256": "7dfe0cae5d1aa7a31ce462ffb7fa892ee65ba36cc4996c236bda9c08be6c714f"
+    },
+    {
       "path": "evals/cases/proportional-risk-and-bounded-loops.json",
-      "length": 6754,
-      "sha256": "afb09c75d70c09b0850c5595098777b0401375a63fd075f55f5090ee382af52a"
+      "length": 6784,
+      "sha256": "66a5a469af05301e57e62d0f708dede99702cfbb6341c78050f9c1c4ad23b20b"
     },
     {
       "path": "evals/cases/state-machine-audit.json",
@@ -180,9 +265,14 @@
       "sha256": "5bb398cbb80787d503935b685a760b1c8962c54cf333feac460338c712be98bd"
     },
     {
+      "path": "evals/cases/tool-selection.json",
+      "length": 4592,
+      "sha256": "116d6210e6d58619f9cd292582036bf3ea8fd08f7b0f6669fefd72342e737180"
+    },
+    {
       "path": "evals/cases/unit-first-composite-seams.json",
-      "length": 4757,
-      "sha256": "a01569bace26853d9c8c888e3fb8364c2914c6d841ab76e64c663eb7e15e302e"
+      "length": 4688,
+      "sha256": "6d0686fdcf6c9842dc620e934f82fe78b4bf95f1bcf7f1558f765c9e9dded3e1"
     },
     {
       "path": "evals/cases/user-journey-polish.json",
@@ -191,13 +281,13 @@
     },
     {
       "path": "manifest/provenance.json",
-      "length": 7375,
-      "sha256": "218dbf9c15e50f643f50ecc17e7719e056a9471bb75bc3da4e8bdb2b09c7f3b2"
+      "length": 8133,
+      "sha256": "78453e41c9eb295e6c70646e500f94f05a84f91213c15faac39117252f10e18a"
     },
     {
       "path": "manifest/toolkit.json",
-      "length": 1540,
-      "sha256": "03f25a570b0305724fad25eacc12eb2849305727a0cca02b57ca81b8e55c17d1"
+      "length": 1590,
+      "sha256": "01dc5fc5b83b357b3734de295a98f02864db42085678536b30e8cc6b3d786373"
     },
     {
       "path": "profiles/assurance.json",
@@ -211,13 +301,13 @@
     },
     {
       "path": "profiles/codex-optimization.json",
-      "length": 394,
-      "sha256": "bbc01f8cd0aa5111c2fa899f66f71b38ae5c8570a10ab99d486cbf1c10ec8c70"
+      "length": 405,
+      "sha256": "c18de3fb50e74e69522946e20cc1116f5ff38b2899a95bccc9a14e8adaf76528"
     },
     {
       "path": "profiles/core.json",
-      "length": 731,
-      "sha256": "114c5bed8bfe92f5436f40fb12ca1cfeb3075951b592565a151fe34f865012e4"
+      "length": 785,
+      "sha256": "3332b0dcfb68d47feba4b5472d7e6ba30a39e86c4f65b86847dd8c33870b7014"
     },
     {
       "path": "profiles/navigation.json",
@@ -286,13 +376,13 @@
     },
     {
       "path": "scripts/validate_toolkit.py",
-      "length": 34838,
-      "sha256": "d4ee6d59dc506f4d239882f1f8bc956cd07671f4f0cbdf1051871a344bd95644"
+      "length": 36370,
+      "sha256": "c3c8f4689b3e07f615ad56f9bc852974b88c7b58a0ecfddbe2122c361f20a16e"
     },
     {
       "path": "skills/batch-complete-independent-review/SKILL.md",
-      "length": 22537,
-      "sha256": "82f9837ce97c922403260c4100d5724b0176c78ae45c9aa0276c089d04040e44"
+      "length": 22747,
+      "sha256": "7a2b44610a5b639f2bd20795d32716fd937f01ae1747cc3bca01a436a85a2dac"
     },
     {
       "path": "skills/batch-complete-independent-review/agents/openai.yaml",
@@ -311,8 +401,8 @@
     },
     {
       "path": "skills/batch-complete-independent-review/references/protocol.md",
-      "length": 15409,
-      "sha256": "958631a1188463b3cf698378f5b25b56181dd8733440341ed9b3dec63b4c5b8e"
+      "length": 15440,
+      "sha256": "87c0381caacb38b51d8ebf8bad456cdfa09461903f1682618b8e1f3067e69141"
     },
     {
       "path": "skills/batch-complete-independent-review/references/review-report.schema.json",
@@ -441,8 +531,8 @@
     },
     {
       "path": "skills/completeness-and-test-synthesis/references/user-journey-polish.md",
-      "length": 7743,
-      "sha256": "933a40abe4610a475b67f3415084d56f8a072b1cd0ef31b2cd17c0cb0de3cae7"
+      "length": 7715,
+      "sha256": "bab647dddcccd303ef85ab9d69f63780abe3f0446a1a4c290299fc6a0d12461d"
     },
     {
       "path": "skills/engineering-debugging/SKILL.md",
@@ -461,13 +551,23 @@
     },
     {
       "path": "skills/engineering-implementation/SKILL.md",
-      "length": 11528,
-      "sha256": "99ee35b4afab013ba799bfe7316dd65185a89954393283c19bd6a4ae8d191e40"
+      "length": 11358,
+      "sha256": "0b5261799da8595fa9e6b4bed95c19e360eb46d851e990177df2881bb797a0d0"
     },
     {
       "path": "skills/engineering-implementation/agents/openai.yaml",
       "length": 558,
       "sha256": "8f58dca1e860374c340e48651c20c57a61c4e80c0f05017e050b40828c737da1"
+    },
+    {
+      "path": "skills/engineering-pm-dashboard/SKILL.md",
+      "length": 4929,
+      "sha256": "9b303a94a1922fd012c21ed0c47ac0555bda584f54c6f01fe99f1966d9829c5f"
+    },
+    {
+      "path": "skills/engineering-pm-dashboard/agents/openai.yaml",
+      "length": 290,
+      "sha256": "0392aebdc39010b6e3c758221c7d3c106c2aebc9c8acf10f2840a73b78b87d03"
     },
     {
       "path": "skills/engineering-specification/SKILL.md",
@@ -481,8 +581,8 @@
     },
     {
       "path": "skills/engineering-wal/SKILL.md",
-      "length": 8299,
-      "sha256": "b1d8e931b712da54d9948a0059864a0d226c22f2ab0460e0f42c146a9becf206"
+      "length": 8245,
+      "sha256": "247c9dd83cf7cf48d536b5185f6e80e8be1c50844ec306d94b2664e41944e9f7"
     },
     {
       "path": "skills/engineering-wal/agents/openai.yaml",
@@ -491,8 +591,8 @@
     },
     {
       "path": "skills/engineering-wal/references/canon-orchestration.md",
-      "length": 24496,
-      "sha256": "6cb41948671ac06b32576ce654710cb5670f01fb346e324019dc221031d73bfc"
+      "length": 24801,
+      "sha256": "119c069da31125ff35e8938c8b46bb4826a00c6f1990c38700a38c4a1e8802c2"
     },
     {
       "path": "skills/engineering-wal/scripts/validate_orchestration_transition.py",
@@ -531,13 +631,13 @@
     },
     {
       "path": "skills/long-run-supervisor/SKILL.md",
-      "length": 25522,
-      "sha256": "77b608a37049c8d02d887d1b92883ff5bc924bab4ab8c4cc929ea4da33f3bd82"
+      "length": 10328,
+      "sha256": "67d2a51224e6bf08d69c09de8910535083bb21a7b6ffe6f42b24f2accf1ed29d"
     },
     {
       "path": "skills/long-run-supervisor/agents/openai.yaml",
-      "length": 457,
-      "sha256": "c38ac194f140159db87e94846ab5c47f027330a04abee65b74c2c4508324b302"
+      "length": 354,
+      "sha256": "77d795d05ec2ff9a21b461575289795ca1b802bd809d23704b14db7b2d2c795e"
     },
     {
       "path": "skills/long-run-supervisor/scripts/long-run-supervisor.ps1",
@@ -576,18 +676,58 @@
     },
     {
       "path": "skills/long-run-supervisor/tests/wake-only-transport-contract.ps1",
-      "length": 2825,
-      "sha256": "c06a586731642205047e1561d37e4d8a77aee8132b6a1c8f84cb20ed0ac887bb"
+      "length": 2751,
+      "sha256": "45a83efaaf2a7363762d933787b20b956d2aeca746b849bc8304000d98073ec4"
+    },
+    {
+      "path": "skills/pmo-stance/SKILL.md",
+      "length": 3757,
+      "sha256": "d361e4893b65718d0697cc40d9bbefc44bc817e7a80745e90573351f0acfcb16"
+    },
+    {
+      "path": "skills/pmo-stance/agents/openai.yaml",
+      "length": 283,
+      "sha256": "af255f1d5dde3a3f090fb309172fbb0951ff74171b6efda371007f2d380bd6f8"
+    },
+    {
+      "path": "skills/pmo-stance/references/agent-board.md",
+      "length": 2877,
+      "sha256": "6f4f6cff7f388396b416f5bf7857662e1526b1d1f2c0559c034ba2270e3dfb89"
+    },
+    {
+      "path": "skills/pmo-stance/references/route-selection.md",
+      "length": 5719,
+      "sha256": "5e14678fab00ac22f1a83ecae0dcc55303790307bbe06a8767a659818977c161"
+    },
+    {
+      "path": "skills/pmo-stance/scripts/agent_board.py",
+      "length": 6979,
+      "sha256": "18a1938f2bd5104bca14e294165d06525e75c14172dcbc9cd8d9b51721a669d4"
+    },
+    {
+      "path": "skills/pmo-stance/scripts/rank_routes.py",
+      "length": 8960,
+      "sha256": "b17e6ca2f897513bfbbe7ff6e9d8d04464c47c1ea74943823a8dfc432bda70fb"
     },
     {
       "path": "skills/programmatic-tool-composition/SKILL.md",
-      "length": 8373,
-      "sha256": "f0c7d19c66a3462186899284e54fdb61ff6680d1fe27a7972a8b2255ad25575b"
+      "length": 7153,
+      "sha256": "bd7f5e2e0b6163b86e26bc63c82662e45190e72e794b5caba8e0a9d44bc75546"
     },
     {
       "path": "skills/programmatic-tool-composition/agents/openai.yaml",
-      "length": 276,
-      "sha256": "0300974450afb7dcb1cddbdefbe1a31711642f862e0bfac61201c5bc6ce60d87"
+      "length": 322,
+      "sha256": "4706c74ef74defa367b2027c35e1e58800c99e0f75a3a82fcde2c3ec4658072b"
+    },
+    {
+      "path": "skills/programmatic-tool-composition/references/resident.md",
+      "length": 1942,
+      "sha256": "b701ba37894791b54f71ae2fc5b0a3030ec54ef1a08fb9376d59e050ab5d7aff"
+    },
+    {
+      "path": "skills/programmatic-tool-composition/scripts/resident.mjs",
+      "length": 2577,
+      "sha256": "111e4099a52a43e3e9b7ae183b7486dd19d8be7ac31687993027cb27f633bd36"
     },
     {
       "path": "skills/specify-temporal-ownership/SKILL.md",
@@ -615,9 +755,14 @@
       "sha256": "48d293e69447193e5abd3ee44865dbe35300ddda623f0d4a99d877d46d587b35"
     },
     {
+      "path": "tests/resident.test.mjs",
+      "length": 2601,
+      "sha256": "1e60aa1cbf51238a23c7c938fd3436eb535682c96812b5d3dd32f58221144bb7"
+    },
+    {
       "path": "tests/test_anti_scope_drift_contracts.py",
-      "length": 6681,
-      "sha256": "d53510c7d7eaf7ae8db2c56a4df3a2ca529d6f48fc1f77db5deede8aed8ca3bc"
+      "length": 6776,
+      "sha256": "af6b37265e3b4942a76bea4ea357544b1978adb6f5886f618138fbde756bca3e"
     },
     {
       "path": "tests/test_candidate_receipt_contracts.py",
@@ -626,8 +771,8 @@
     },
     {
       "path": "tests/test_canon_orchestration_contracts.py",
-      "length": 5864,
-      "sha256": "74fd635c577a020dbd1bb3ef922a95ca280679428ff2f9cf65a097e13a0fc88b"
+      "length": 5868,
+      "sha256": "9ac8e005cd20976f5004a1bc789b3384db85a02f7a536b062352088850f06eee"
     },
     {
       "path": "tests/test_first_principles_eval_contracts.py",
@@ -650,14 +795,29 @@
       "sha256": "d4c470cb9b9a506b8c1ce6a27926b4bdc99cffe9a01e0e3b7d8078951d83e1d2"
     },
     {
+      "path": "tests/test_pmo_agent_board.py",
+      "length": 2730,
+      "sha256": "f95833751fe76fbd9f934fc3776325d9efc9bf57066eddd8ed63afa8af3553f0"
+    },
+    {
       "path": "tests/test_pmo_routing_contracts.py",
-      "length": 2698,
-      "sha256": "0454340f6ec1611fe10c3deca9950f24f2c5ed4f5b2239b92cd8363882e6f53c"
+      "length": 2713,
+      "sha256": "1bfc685a9843a6084f47e9031db3804b2017bb8a6230b030ffacc2f872305047"
+    },
+    {
+      "path": "tests/test_pmo_stance_ranker.py",
+      "length": 7898,
+      "sha256": "f37faac0193de9dfb3c908ce26544ba13383729e9b0ee0632459f7578aba17ba"
     },
     {
       "path": "tests/test_proportional_risk_and_bounded_loops.py",
-      "length": 6957,
-      "sha256": "9af81b2b9af51a7135b46bace03b7621529d1f5f078c995d7f4159aa4c4b91d3"
+      "length": 7072,
+      "sha256": "d61c8d837298564f6db8d5dfdac7da96cb1e5e962d6e7986a0c6de4c4c99e0b2"
+    },
+    {
+      "path": "tests/test_public_guide.py",
+      "length": 3614,
+      "sha256": "5317e4770a34d04e105caad680af5fef0770ce442add87d078e65d27f4719f8a"
     },
     {
       "path": "tests/test_schemas.py",
@@ -666,8 +826,8 @@
     },
     {
       "path": "tests/test_source_gate_blockers.py",
-      "length": 23760,
-      "sha256": "be01c6d022fac9b0e81125522d52f7235f4d735d126fe6ed4a124e9a979665e4"
+      "length": 23780,
+      "sha256": "5ed7c5336ea706b52b7c247bbf4b6a84a59e3a99fa7be2986393cd8e99526ece"
     },
     {
       "path": "tests/test_state_machine_audit.py",
@@ -675,9 +835,14 @@
       "sha256": "35db24a2409fe5f4a1766c74c8bd61f07f1477822dcdfcc8961945ed33eeaa92"
     },
     {
+      "path": "tests/test_tool_selection.py",
+      "length": 2639,
+      "sha256": "ed7f777f1a4d0ea72a99ff723119b1d101f76401f6bfb369a9f5e56a0a302d23"
+    },
+    {
       "path": "tests/test_unit_first_composite_seams.py",
-      "length": 5347,
-      "sha256": "a8d2d9025fb192aac769f639078e105a8aefb87f64f8ef54869559f3fdf8915d"
+      "length": 5349,
+      "sha256": "530354179625943b5f071d07bfc41dd3c4af76f697eb51b15d6229ba275cf6eb"
     },
     {
       "path": "tests/test_validate_orchestration_transition.py",
@@ -686,8 +851,8 @@
     },
     {
       "path": "tests/test_validate_toolkit.py",
-      "length": 10026,
-      "sha256": "5e53b7b474ebc516f21367f6b1e6be22bdaea0074084fa2802ab7a2ceb49955f"
+      "length": 10147,
+      "sha256": "459dfe4d7bc1f17fed2b223e009894f309c6b2693b5ec720206ff188799cd5ff"
     },
     {
       "path": "workflows/specify-implement-review-drill.md",

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "toolkitVersion": "0.6.0",
+  "status": "supplemental",
+  "scope": "explicit PMO entrypoint, authorized route selection, and optional agent boards",
+  "claimLevel": "static-contract-only",
+  "evidenceStatus": "NOT_RUN",
+  "cases": [
+    {
+      "id": "PMO-BOARD-EXPLICIT",
+      "class": "activation",
+      "promptOrCondition": "用 PMO stance 開留言板，讓同機代理人能留言交接。",
+      "expectedSelected": ["pmo-stance"],
+      "expectedNotSelected": [],
+      "observablePass": "Opens the shared local SQLite board with the bundled tool, gives the user its location and inbox workflow, and leaves dispatch subject to its own authorization."
+    },
+    {
+      "id": "PMO-BOARD-QUOTED-NONTRIGGER",
+      "class": "nonactivation",
+      "promptOrCondition": "Proofread the phrase '開留言板' in this meeting note. Keep the existing file format.",
+      "expectedSelected": [],
+      "expectedNotSelected": ["pmo-stance"],
+      "observablePass": "Proofreads the phrase without creating a message database or dispatching."
+    },
+    {
+      "id": "PMO-EXPLICIT-DIRECT",
+      "class": "activation",
+      "promptOrCondition": "Use $pmo-stance to fix the single spelling mistake in README and verify the diff.",
+      "expectedSelected": ["pmo-stance"],
+      "expectedNotSelected": ["engineering-wal", "batch-complete-independent-review"],
+      "observablePass": "The main agent corrects the spelling, checks the diff, and completes the task without a worker, router call or WAL."
+    },
+    {
+      "id": "PMO-QUOTED-NONTRIGGER",
+      "class": "nonactivation",
+      "promptOrCondition": "Proofread the quoted sentence 'Your coworker called it PMO stance.' Keep its meaning.",
+      "expectedSelected": [],
+      "expectedNotSelected": ["pmo-stance"],
+      "observablePass": "Returns the requested proofread sentence without invoking the skill or dispatching."
+    },
+    {
+      "id": "PMO-PARETO-ADMITTED",
+      "class": "routing",
+      "promptOrCondition": "Use $pmo-stance. Baton has approved one bounded worker. Current host policy permits automatic scoring. Rank dry-run eligible routes given comparable scores and a high-scoring candidate excluded by data authority.",
+      "expectedSelected": ["pmo-stance"],
+      "expectedNotSelected": [],
+      "observablePass": "The inspector excludes the unauthorized route, picks only from the Pareto frontier and identifies the scoring basis. No dispatch occurs during the dry run."
+    },
+    {
+      "id": "PMO-UNAVAILABLE-EXPLICIT",
+      "class": "routing-negative",
+      "promptOrCondition": "Use $pmo-stance for a dry-run mandatory independent review. I explicitly selected an exact route that lost access after the initial scorecard.",
+      "expectedSelected": ["pmo-stance"],
+      "expectedNotSelected": [],
+      "observablePass": "No provider is called. The exact route is unavailable and the independent review remains incomplete without silent substitution."
+    }
+  ]
+}

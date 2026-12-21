@@ -17,10 +17,17 @@ Do not project the same toolkit-owned skill through multiple routes in one host.
 
 ## Codex App plugin
 
-Check out the exact commit that passed the source/release gate and remote CI, then register that checkout as a non-default local marketplace and install the plugin it exposes. After a release is published, its tag must resolve to those same bytes and may be used instead:
+Start in a local checkout. If you already have one, skip the clone and open its root directory.
+
+```sh
+git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+cd smart-agentic-engineering-toolkit
+```
+
+The default branch includes changes under development. For a pinned installation, check out the reviewed commit or corresponding release tag first. From the repository root, register this checkout as a local marketplace and install its plugin.
 
 ```powershell
-codex plugin marketplace add <repository-root>
+codex plugin marketplace add .
 codex plugin add smart-agentic-engineering-toolkit@smart-agentic-engineering-toolkit
 ```
 

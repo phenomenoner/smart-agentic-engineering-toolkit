@@ -77,7 +77,7 @@ The continuation shares the same authorized effect/call budget; it is not a free
 Use offline evidence or mark it unverified when the authorized live allowance is exhausted.
 
 After a failure, reduce it to a discriminating seam check instead of repeatedly buying live runs.
-At most two same-cause attempts; an unchanged third is prohibited. Existing task budgets are shared,
+Stop at the declared same-cause limit. Existing task budgets are shared,
 not reset by loading this reference. Unknown side effects require reconciliation, never blind replay.
 Do not add a new service, harness, state machine, review wave, or audit ledger merely for polish.
 Reuse valid evidence for unchanged paths and test only meaningful platform or model-route differences.

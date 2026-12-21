@@ -5,6 +5,8 @@ import shutil
 import subprocess
 from pathlib import Path, PurePosixPath, PureWindowsPath
 
+import pytest
+
 from scripts import validate_toolkit as validate_toolkit_module
 from scripts.validate_toolkit import build_public_lock, validate_toolkit
 
@@ -159,9 +161,10 @@ def test_repository_markdown_link_must_resolve_inside_source(tmp_path: Path) -> 
     assert "REPOSITORY_REFERENCE_MISSING" in codes(validate_toolkit(root))
 
 
-def test_private_machine_path_is_rejected(tmp_path: Path) -> None:
+@pytest.mark.parametrize("filename", ["README.en.md", "docs/index.html", "docs/assets/site.js"])
+def test_private_machine_path_is_rejected(tmp_path: Path, filename: str) -> None:
     root = clone_repo(tmp_path)
-    path = root / "README.en.md"
+    path = root / filename
     path.write_text(
         path.read_text(encoding="utf-8") + "\nC:\\Users\\example\\private\\receipt.json\n",
         encoding="utf-8",

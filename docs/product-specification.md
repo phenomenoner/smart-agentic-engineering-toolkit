@@ -1,4 +1,4 @@
-# Product specification 0.6.0
+# Smart Agentic Engineering Toolkit specification
 
 The optional `@state-audit` prompt hook routes explicit and implicit state-machine investigation
 through `engineering-debugging`. It supports proactive inventories without a known failure, assesses
@@ -7,12 +7,12 @@ changes when implementation is authorized. Inventory-only requests retain their 
 An evidence-backed no-change decision is valid. The hook is a skill-level prompt convention for a
 host that has discovered this skill version.
 
-Status: release candidate until the matching `v0.6.0` Git tag and GitHub Release pass remote
-readback.
-
-Machine-readable `released` status marks frozen versioned source and changelog identity; it does not
-prove external publication. Source checks, fresh-task behavior, CI, the Git tag, the GitHub Release,
-and remote readback remain separate, non-substitutable acceptance evidence.
+The [v0.6.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0)
+preserves the original package. Changes under [Unreleased](../CHANGELOG.md#unreleased) are available
+from the current source checkout. A machine-readable `released` status identifies the versioned
+baseline. Verify publication against the remote tag and release assets. Source checks, fresh-task
+behavior, CI, the Git tag, the GitHub Release, and remote readback remain separate,
+non-substitutable acceptance evidence.
 
 ## Outcome
 
@@ -62,12 +62,10 @@ conditional guard and routes unresolved design back to it.
 12. A composite seam with independently failing links or costly high-altitude feedback is proven
     link by link across its contract-relevant failure partition, then at composition boundaries, and
     only then at the native or lifecycle altitude the claim needs. A simple seam remains direct.
-13. Baton gates any fan-out. Stable bounded code generation and low-judgment scouts may use eligible
-    Luna/max routes, but architecture, security, authority, release judgment, and independent review
-    do not. Independent Codex review uses the lowest capable exposed lane; high-consequence authority,
-    security, privacy, irreversible release, rollback, delivery, or cutover judgment uses at least
-    Sol/high or a stronger exposed lane. Final synthesis and publication judgment remain with the
-    main agent.
+13. Baton gates fan-out. The current host supplies eligible execution and review routes.
+    Verify role, capacity, provider, model and effort before dispatch. Independent review
+    requires a distinct qualified reviewer. A worker cannot grant release authority.
+    Final synthesis and publication judgment remain with the main agent.
 14. Material findings are risk-local. Their first affected effect boundary records consequence ×
     estimated frequency, reversibility/containment, and evidence confidence. High-consequence effects
     fail closed; supported low-consequence, low-frequency, reversible residuals may use bounded
@@ -75,12 +73,12 @@ conditional guard and routes unresolved design back to it.
 15. An unfamiliar OS/provider/runtime primitive receives the smallest no-live-effect constructibility
     probe before a broad protocol or formal matrix is frozen. Long-task orchestration pins the toolkit
     version/commit and declares numeric specification, delivery, same-cause retry, and full-review wave
-    limits; silent policy mixing and unchanged third attempts are prohibited.
+    limits; never mix policy versions or silently reset an exhausted budget.
 
 ## Owned scope
 
-The 16 owned skills and their profile, trigger policy, and source mode are authoritative in
-`catalog/skills.json`. External components are authoritative in `dependencies/*.json`. Product,
+The [skill catalog](../catalog/skills.json) lists the owned skills, profiles, trigger policies
+and source modes. External components are described in `dependencies/*.json`. Product,
 domain, official/system, runtime-state, cache, receipt, and private evidence material is excluded.
 
 ## Acceptance
@@ -95,7 +93,7 @@ The release must pass:
 - supplemental anti-scope-drift cases that distinguish bounded findings, unauthorized claim
   escalation, unrelated cleanup, an explicit scope amendment, and a direct in-scope defect;
 - supplemental unit-first composite-seam cases that distinguish link partitions, composition before
-  native feedback, eligible Luna/max work, non-Luna judgment, and a direct simple-seam path;
+  native feedback, bounded execution, independent judgment, and a direct simple-seam path;
 - supplemental proportional-risk cases that distinguish LOW × LOW bounded fail-open, effect-local
   high-consequence fail-closed behavior, operability repair, L3 non-contagion, loop exhaustion,
   constructibility-first formalization, and policy rebind;
