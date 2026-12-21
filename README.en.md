@@ -42,10 +42,10 @@ Leave files unchanged.
 
 ## Host-native installation
 
-Use the current `main` checkout for the PMO skill, project dashboard and persistent JavaScript example. The [v0.6.0 release](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.6.0) preserves its original contents.
+[Download v0.7.0](https://github.com/phenomenoner/smart-agentic-engineering-toolkit/releases/tag/v0.7.0), verify the ZIP against `SHA256SUMS.txt` and open the extracted directory. To get the same version with Git, run the commands below.
 
 ```sh
-git clone https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
+git clone --branch v0.7.0 https://github.com/phenomenoner/smart-agentic-engineering-toolkit.git
 cd smart-agentic-engineering-toolkit
 ```
 

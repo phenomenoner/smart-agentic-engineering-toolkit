@@ -19,10 +19,10 @@ automatic testing awaiting budget, existing approval reuse, human-only steps, mi
 unknown feasibility, and the direct path for local changes. These are authored scenarios with
 `evidenceStatus: NOT_RUN`; corpus validation does not prove fresh-agent compliance.
 
-`cases/acceptance.json` preserves the 63-case baseline size and coverage goals. The 0.6.0 release
-updates its release identity, current catalog/specification bindings, and retirement-sensitive
-routing cases without adding cases. Static validation
-proves only that the catalog has positive and negative coverage. It does **not** prove that a host
+`cases/acceptance.json` preserves the 63-case baseline size and coverage goals. Version 0.7.0
+updates the release prompt and the catalog and specification digests. The PMO, dashboard and tool
+selection examples are separate supplemental cases. Static validation checks positive and negative
+coverage for each skill. It does **not** prove that a host
 selected the expected skill or followed its authority boundary. The same static-versus-host boundary applies to every
 supplemental corpus; source tests are not fresh-task behavior evidence.
 

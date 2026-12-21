@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "toolkitVersion": "0.7.0",
   "status": "supplemental",
   "claimLevel": "static-contract-only",
   "evidenceStatus": "NOT_RUN",

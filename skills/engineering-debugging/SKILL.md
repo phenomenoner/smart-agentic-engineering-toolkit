@@ -3,7 +3,7 @@ name: engineering-debugging
 description: Diagnose failures with an unknown cause, or investigate and optimize explicit and implicit state machines when requested, including the @state-audit prompt hook. Trace state owners, flags, quantities, timing, guards, recovery and effects to find correctness, performance and debugging opportunities. Preserve diagnosis-only scope. Skip routine mechanical fixes, cosmetic changes, generic state-machine explanations and ordinary code review.
 license: MIT
 metadata:
-  toolkit-version: "0.6.0"
+  toolkit-version: "0.7.0"
   toolkit-phase: "diagnose"
   toolkit-contribution-protocol: "v1"
 ---

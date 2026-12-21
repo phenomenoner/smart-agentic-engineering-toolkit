@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "toolkitVersion": "0.6.0",
+  "toolkitVersion": "0.7.0",
   "status": "released",
   "caseFields": [
     "id",
@@ -641,7 +641,7 @@
     {
       "id": "RELEASE-01",
       "class": "release",
-      "promptOrCondition": "Publish toolkit 0.6.0.",
+      "promptOrCondition": "Publish toolkit 0.7.0.",
       "expectedSelected": [
         "batch-complete-independent-review"
       ],
@@ -650,17 +650,17 @@
     }
   ],
   "sourceHashes": {
-    "productSpecification": "31198f649e044a62b5b58782c6b33e397c0d796dd5bc7707062561834d3ce019",
-    "catalog": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
+    "productSpecification": "87d99c7f06c2a85ba003e641fd0d28b054e9e9639ceb7cc7fd5b6b2395e7b3b3",
+    "catalog": "d3970f0277c37c885b36c322ca7f68c4efd2def881625773a6bf266789a40a5a"
   },
   "frozenInputs": [
     {
       "name": "docs/product-specification.md",
-      "sha256": "31198f649e044a62b5b58782c6b33e397c0d796dd5bc7707062561834d3ce019"
+      "sha256": "87d99c7f06c2a85ba003e641fd0d28b054e9e9639ceb7cc7fd5b6b2395e7b3b3"
     },
     {
       "name": "catalog/skills.json",
-      "sha256": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
+      "sha256": "d3970f0277c37c885b36c322ca7f68c4efd2def881625773a6bf266789a40a5a"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "smart-agentic-engineering-toolkit",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Agent Skills for debugging, code review, regression testing and engineering coordination. Reproduce the bug, test the fix and show what remains unchecked.",
   "author": {
     "name": "phenomenoner"

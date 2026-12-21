@@ -4,21 +4,33 @@ All notable changes are documented here. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
-- Explore five engineering scenarios in the bilingual guide. Reverse two responses in a
-  browser demo to see how a passing test can miss a stale user interface.
+## [0.7.0] - 2026-12-21
 
-- Distinguish one-shot batches, persistent Node analysis and bounded multi-tool reads.
-  Report omitted inputs and tool failures. Prefer native waits for reliable sessions.
-- Intersect PMO candidates with current role permissions and live model availability.
-  Keep named routes explicit and separate native execution from independent review.
-- Scope formal review limits to their protocol. Distinguish task-based Canvas from classic hooks.
+### Added
 
-- Add an engineering roadmap dashboard skill with validated dependencies, acceptance evidence and optional local progress.
+- Coordinate work with the optional PMO skill. The main agent owns integration. A local
+  route selector compares eligible roles, permissions and available models without sending
+  requests to a provider. An optional SQLite board tracks replies and handoffs.
+- Use the engineering dashboard to validate dependencies, identify the next available task
+  and record the evidence needed for acceptance.
+- Ask follow-up questions about the same JSON or JSONL file in a persistent Node session.
+  The snapshot reader checks the source and supports digest verification before closing.
+- Try five development scenarios and an interactive example of out-of-order responses in
+  the Traditional Chinese and English guides.
 
-- Add the explicit `pmo-stance` skill for main-agent ownership and bounded delegation. Its offline
-  ranker compares admitted routes on a shared Pareto scorecard and supports host-policy defaults.
-- Add an on-request local SQLite agent board to PMO stance, with replies, inbox cursors and Markdown
-  export.
+### Changed
+
+- Choose a direct lookup, a single batch or a reusable snapshot according to the work.
+  Report omitted inputs and tool failures when combining independent reads.
+- Prefer reliable native waits. Recover a lost observer without repeating the command.
+- Keep independent review separate from implementation. Apply formal review limits only
+  to the review protocol and distinguish task-based Canvas from classic hooks.
+
+### Upgrade
+
+- The Codex plugin now includes 17 skills and the standalone core profile includes 11.
+  Preview profile changes before applying them. Inspect any existing copies of
+  `pmo-stance` or `engineering-pm-dashboard` to avoid duplicates.
 
 ## [0.6.0] - 2026-11-11
 
