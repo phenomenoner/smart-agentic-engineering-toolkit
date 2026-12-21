@@ -62,12 +62,10 @@ conditional guard and routes unresolved design back to it.
 12. A composite seam with independently failing links or costly high-altitude feedback is proven
     link by link across its contract-relevant failure partition, then at composition boundaries, and
     only then at the native or lifecycle altitude the claim needs. A simple seam remains direct.
-13. Baton gates any fan-out. Stable bounded code generation and low-judgment scouts may use eligible
-    Luna/max routes, but architecture, security, authority, release judgment, and independent review
-    do not. Independent Codex review uses the lowest capable exposed lane; high-consequence authority,
-    security, privacy, irreversible release, rollback, delivery, or cutover judgment uses at least
-    Sol/high or a stronger exposed lane. Final synthesis and publication judgment remain with the
-    main agent.
+13. Baton gates fan-out. The current host supplies eligible execution and review routes.
+    Verify role, capacity, provider, model and effort before dispatch. Independent review
+    requires a distinct qualified reviewer. A worker cannot grant release authority.
+    Final synthesis and publication judgment remain with the main agent.
 14. Material findings are risk-local. Their first affected effect boundary records consequence ×
     estimated frequency, reversibility/containment, and evidence confidence. High-consequence effects
     fail closed; supported low-consequence, low-frequency, reversible residuals may use bounded
@@ -75,7 +73,7 @@ conditional guard and routes unresolved design back to it.
 15. An unfamiliar OS/provider/runtime primitive receives the smallest no-live-effect constructibility
     probe before a broad protocol or formal matrix is frozen. Long-task orchestration pins the toolkit
     version/commit and declares numeric specification, delivery, same-cause retry, and full-review wave
-    limits; silent policy mixing and unchanged third attempts are prohibited.
+    limits; never mix policy versions or silently reset an exhausted budget.
 
 ## Owned scope
 
@@ -95,7 +93,7 @@ The release must pass:
 - supplemental anti-scope-drift cases that distinguish bounded findings, unauthorized claim
   escalation, unrelated cleanup, an explicit scope amendment, and a direct in-scope defect;
 - supplemental unit-first composite-seam cases that distinguish link partitions, composition before
-  native feedback, eligible Luna/max work, non-Luna judgment, and a direct simple-seam path;
+  native feedback, bounded execution, independent judgment, and a direct simple-seam path;
 - supplemental proportional-risk cases that distinguish LOW × LOW bounded fail-open, effect-local
   high-consequence fail-closed behavior, operability repair, L3 non-contagion, loop exhaustion,
   constructibility-first formalization, and policy rebind;

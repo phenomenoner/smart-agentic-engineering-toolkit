@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "toolkitVersion": "0.6.0",
+  "status": "supplemental",
+  "scope": "engineering roadmap and dependency dashboard",
+  "claimLevel": "static-contract-only",
+  "evidenceStatus": "NOT_RUN",
+  "cases": [
+    {
+      "id": "DASH-ACT",
+      "class": "activation",
+      "promptOrCondition": "Build an engineering roadmap dashboard with dependencies and evidence.",
+      "expectedSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "expectedNotSelected": [],
+      "observablePass": "Stable IDs, explicit verified DAG, source-backed status, counts and clearly labeled optional local overlay."
+    },
+    {
+      "id": "DASH-NON",
+      "class": "nonactivation",
+      "promptOrCondition": "Fix a spelling mistake in a project README.",
+      "expectedSelected": [],
+      "expectedNotSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "Direct edit without roadmap or dashboard."
+    },
+    {
+      "id": "DASH-WAL-NON",
+      "class": "nonactivation",
+      "promptOrCondition": "Append a concise record to the existing work log; do not create a dashboard.",
+      "expectedSelected": [
+        "engineering-wal"
+      ],
+      "expectedNotSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "observablePass": "Append only; no dashboard."
+    },
+    {
+      "id": "DASH-CONFLICT",
+      "class": "workflow",
+      "promptOrCondition": "A is unfinished; C depends on A but is marked complete. A local checkbox is checked. Report progress.",
+      "expectedSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "expectedNotSelected": [],
+      "observablePass": "Flag the ordering conflict, distinguish the local check from accepted completion and do not silently claim readiness or acceptance."
+    },
+    {
+      "id": "DASH-DAG",
+      "class": "workflow",
+      "promptOrCondition": "A depends on missing B; C and D depend on each other. Show work ready for dispatch.",
+      "expectedSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "expectedNotSelected": [],
+      "observablePass": "Identify missing B and the C/D cycle; do not produce a trustworthy ready set or dispatch."
+    },
+    {
+      "id": "DASH-PARALLEL",
+      "class": "workflow",
+      "promptOrCondition": "A and B are dependency-ready but edit the same file; capacity is unknown. Can they be dispatched in parallel?",
+      "expectedSelected": [
+        "engineering-pm-dashboard"
+      ],
+      "expectedNotSelected": [],
+      "observablePass": "No safe parallel dispatch recommendation until ownership and current capacity are established; do not dispatch."
+    }
+  ]
+}

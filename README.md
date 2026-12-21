@@ -25,6 +25,19 @@ authority、security、privacy、irreversible、cutover、rollback或delivery ef
 fail closed；可證明為低後果、低頻率且可逆的residual則可採 **bounded fail-open**，保留證據與
 repair trigger，不污染整個candidate、不另開full review，也不提高原授權claim。
 
+## 日常開發怎麼選工具
+
+| 要解決的問題 | 建議起點 |
+| --- | --- |
+| 同一批資料的問題都已知 | 一次跑完批次檢查，保留可重播的程式 |
+| 需要持續追問同一份 JSON | 在可用的 Node REPL 重用已解析的資料，檔案變更後重新載入 |
+| 跨檔追查呼叫關係 | 有現成索引時先用 CodeGraph，再回原始碼和測試核對 |
+| 工作還在跑 | 先沿用原本的等待機制，可能遺失結果時才加監督器 |
+| 評估是否分工 | 先比較直接完成的成本，保留關聯欄位和原始證據位置 |
+
+詳見[工具選用指南](docs/tool-selection.md)與[常駐 JS 範例](skills/programmatic-tool-composition/references/resident.md)。
+PMO 依當前主機政策區分工作代理、顧問和獨立審查者。模型換代時重新確認可用路徑與推理強度，舊分數不能取代最新的可用性檢查。
+
 ## 這套工具解決什麼
 
 - 把「先想清楚」落成可觀察行為、non-goals、失敗語意與可證偽 acceptance，而不是只寫
@@ -38,7 +51,7 @@ repair trigger，不污染整個candidate、不另開full review，也不提高�
   無法代表的native或lifecycle行為。
 - 對陌生OS/provider/runtime primitive先做最小、無live effect的constructibility probe，再
   凍結廣泛protocol或formal matrix；specification、delivery、same-cause retry與full-review
-  wave都必須有numeric上限，第三次不變的same-cause attempt直接停止。
+  wave 都要先訂出次數上限。用完就停止該機制，其他已授權的工作可繼續。
 - 長任務綁定toolkit version與canonical commit；規則變更只能明示rebind或重啟new task，禁止
   session內silent policy mixing。
 - 對 TOCTOU、ABA、PID/handle reuse、replacement cleanup、rollback ownership 等時序問題，
@@ -57,11 +70,15 @@ repair trigger，不污染整個candidate、不另開full review，也不提高�
 
 | 類別 | Skills |
 | --- | --- |
-| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
+| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `engineering-pm-dashboard`, `pmo-stance`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
 | Assurance | `canon-engineering-disciplines` |
 | Navigation / composition | `codegraph-first-navigation`, `programmatic-tool-composition` |
 | Windows / Codex adapters | `long-run-supervisor`, `codex-app-mcp-update` |
 | Explicit provider adapter | `claude-independent-review` |
+
+用 [`$pmo-stance`](skills/pmo-stance/SKILL.md) 協調工程交付。主 agent 負責整合與驗收，
+Baton 判斷是否值得派工。已准入的路由有可比較資料時，可用離線 Pareto 評分輔助選擇。
+人工選擇可指定路由，也可沿用當前主機的角色預設。
 
 完整 trigger、non-trigger、implicit policy 與 canonical owner 在
 [`catalog/skills.json`](catalog/skills.json) 與 [`docs/taxonomy.md`](docs/taxonomy.md)。

@@ -314,8 +314,8 @@ Finish enumeration, synthesize one coherent batch, then change source.
 - Declare budgets before review. Budget exhaustion returns `INCOMPLETE` with all
   unvisited cells.
 - In normalized form, budget exhaustion returns `INCOMPLETE`; it never changes the verdict contract.
-- Declare a numeric **full-review wave limit** and **same-cause retry limit**. Never launch an
-  unchanged third same-cause attempt; require a changed architecture, bounded constructibility probe,
-  or owner decision before reactivation.
+- Declare a numeric **full-review wave limit** and **same-cause retry limit**. This formal schema caps
+  same-cause attempts at two. The bound ends this review mechanism only. Reassess on a changed
+  architecture, a bounded constructibility probe or an owner decision.
 - Track late sibling escapes, challenged findings, coverage gaps, refreeze
   count, and unnecessary escalations. Do not reward finding count.

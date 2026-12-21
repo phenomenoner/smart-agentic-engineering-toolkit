@@ -23,6 +23,7 @@ TEXT_SUFFIXES = {
     ".ini",
     ".json",
     ".md",
+    ".mjs",
     ".ps1",
     ".py",
     ".sh",
@@ -559,8 +560,34 @@ def _validate_skill(
     return name or None
 
 
+def _private_debug_dir(root: Path) -> bool:
+    """Only exclude the Git-ignored, entirely untracked local scratch directory."""
+    folder = root / ".debug"
+    if not (root / ".git").exists() or not folder.is_dir() or folder.is_symlink():
+        return False
+    try:
+        return (
+            Path(_git_read(root, "rev-parse", "--show-toplevel")).resolve() == root.resolve()
+            and _git_read(root, "check-ignore", "--", ".debug/") == ".debug/"
+            and not _git_read(root, "ls-files", "--cached", "--", ".debug")
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def _public_paths(root: Path, pattern: str = "*"):
+    skip_debug = _private_debug_dir(root)
+    for path in sorted(root.iterdir()):
+        if (skip_debug and path.name == ".debug") or _is_ignored_relative(Path(path.name)):
+            continue
+        if path.match(pattern):
+            yield path
+        if path.is_dir() and not path.is_symlink():
+            yield from sorted(path.rglob(pattern))
+
+
 def _validate_hygiene(root: Path, errors: list[dict[str, str]]) -> None:
-    for path in sorted(root.rglob("*")):
+    for path in _public_paths(root):
         relative_path = path.relative_to(root)
         if _is_ignored_relative(relative_path):
             continue
@@ -583,7 +610,7 @@ def _validate_hygiene(root: Path, errors: list[dict[str, str]]) -> None:
 
 
 def _validate_repository_links(root: Path, errors: list[dict[str, str]]) -> None:
-    for path in sorted(root.rglob("*.md")):
+    for path in _public_paths(root, "*.md"):
         if _is_ignored_relative(path.relative_to(root)):
             continue
         text = path.read_text(encoding="utf-8")
@@ -677,6 +704,8 @@ def validate_toolkit(root: Path, *, release: bool = False) -> list[dict[str, str
         "marketplace": root / ".agents" / "plugins" / "marketplace.json",
         "catalog": root / "catalog" / "skills.json",
         "evals": root / "evals" / "cases" / "acceptance.json",
+        "pmo_evals": root / "evals" / "cases" / "pmo-stance.json",
+        "dashboard_evals": root / "evals" / "cases" / "engineering-pm-dashboard.json",
         "toolkit_manifest": root / "manifest" / "toolkit.json",
         "provenance": root / "manifest" / "provenance.json",
     }
@@ -787,19 +816,22 @@ def validate_toolkit(root: Path, *, release: bool = False) -> list[dict[str, str
             required_json["evals"],
             "the release-bound baseline corpus must contain 63 uniquely identified cases",
         )
+    supplemental = {"pmo-stance": "pmo_evals", "engineering-pm-dashboard": "dashboard_evals"}
     for name in sorted(dir_names):
-        if not any(name in case.get("expectedSelected", []) for case in cases):
+        corpus = supplemental.get(name, "evals")
+        coverage_cases = documents[corpus].get("cases", [])
+        if not any(name in case.get("expectedSelected", []) for case in coverage_cases):
             _error(
                 errors,
                 "EVAL_ACTIVATION_COVERAGE",
-                required_json["evals"],
+                required_json[corpus],
                 f"no positive selection case for {name}",
             )
-        if not any(name in case.get("expectedNotSelected", []) for case in cases):
+        if not any(name in case.get("expectedNotSelected", []) for case in coverage_cases):
             _error(
                 errors,
                 "EVAL_NONACTIVATION_COVERAGE",
-                required_json["evals"],
+                required_json[corpus],
                 f"no explicit non-selection case for {name}",
             )
 
@@ -824,6 +856,8 @@ def validate_toolkit(root: Path, *, release: bool = False) -> list[dict[str, str
 
     allowed_top = set(documents["toolkit_manifest"].get("allowedTopLevel", []))
     ignored_top = {".git", ".venv", ".pytest_cache", ".ruff_cache", ".codegraph"}
+    if _private_debug_dir(root):
+        ignored_top.add(".debug")
     actual_top = {
         path.name
         for path in root.iterdir()
@@ -837,7 +871,7 @@ def validate_toolkit(root: Path, *, release: bool = False) -> list[dict[str, str
             f"allowed={sorted(allowed_top)} actual={sorted(actual_top)}",
         )
     denied_patterns = documents["toolkit_manifest"].get("deniedPatterns", [])
-    for path in sorted(root.rglob("*")):
+    for path in _public_paths(root):
         relative_path = path.relative_to(root)
         if _is_ignored_relative(relative_path):
             continue

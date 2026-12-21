@@ -1,0 +1,6 @@
+interface:
+  display_name: "PMO Stance"
+  short_description: "Coordinate delivery, route workers, and open agent boards"
+  default_prompt: "Use $pmo-stance to coordinate this engineering task and explain any delegation that earns its cost."
+policy:
+  allow_implicit_invocation: true

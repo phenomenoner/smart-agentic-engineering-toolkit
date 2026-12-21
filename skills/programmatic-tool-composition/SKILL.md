@@ -1,6 +1,6 @@
 ---
 name: programmatic-tool-composition
-description: Compose multiple independent read-only or pure tool operations inside Codex App's programmatic runner using bounded JavaScript, parallel calls, reduction, and output shaping while preserving tool-specific constraints and effect boundaries. Use when a task needs three or more similar reads, independent calls across sources, joins/filtering/ranking, or large-output reduction that would otherwise require repeated model round trips. Do not use for a single call, sequential dependencies, long-running supervision, subagent fan-out, user or thread messages, external writes, approval-sensitive action, or tools that forbid parallelism.
+description: Choose a batch, persistent Node REPL or bounded read-only tool composition for engineering data analysis. Use for repeated questions about one snapshot or reducing independent reads. Skip simple lookups, writes and native waits.
 license: MIT
 metadata:
   toolkit-version: "0.6.0"
@@ -11,48 +11,34 @@ metadata:
 # Programmatic Tool Composition
 <!-- TOOLKIT-CONTRIBUTION-PROTOCOL:v1 -->
 
-Use the runtime's programmatic composition surface (`functions.exec` in Codex App when exposed) for bounded mechanical orchestration. Typed tools and the host remain the authority boundary.
+## Choose the execution surface
 
-## Choose composition only when it pays
+- One lookup or an effectful operation: use the authorized typed tool directly. Read the live
+  tool contract first. Use required context filters for bulk output.
+- Questions known up front: run one reproducible batch in the project language. Use Python
+  when its libraries or the existing test environment matter. Keep a maintained check in source.
+- New questions about the same stable JSON or JSONL: if repeated parsing matters, use a
+  persistent Node REPL when exposed and permitted. Reuse parsed records and return small
+  aggregates with original IDs. See [the snapshot example](references/resident.md).
+  Stop reuse on change, reset or task completion. If unavailable, use a direct batch.
+- Large or changing logs: stream or index them and label the observed range. Keep the join
+  keys, ordering and source locations. Do not pin a growing feed as a current snapshot.
+- Indexed source structure: use the existing graph when its scope matches, then verify the
+  definitions and tests. A literal lookup needs no new index.
+- Several independent read-only calls across tools: use the composition runner below if
+  joining or reducing results would avoid repeated model turns. Grouping calls is optional.
+  Never wrap writes, approval boundaries or tools that require standalone execution.
+- Native operations with durable output: wait on the same handle. A concrete output-loss or
+  recovery problem can justify a supervisor. More elapsed time alone cannot.
 
-Before introducing a composition wrapper, batching layer, or task-local state, ask `Do we really
-need this to make things happen?` and `Is there a simpler and more direct way?` State the direct-call
-alternative and observable output, then count added partial-failure, timeout, state, authority, and
-recovery obligations. Use direct calls when they satisfy the invariant; this short guard does not
-duplicate the canonical mechanism checklist in `engineering-specification`.
+## Compose only when useful
 
-Use a direct tool call when one call is enough, a later call depends on model judgment over the first result, the result is already small, or the operation has an external effect.
+Ask `Do we really need this to make things happen?` and `Is there a simpler and more direct way?`
+before adding state or parallel calls. Use `engineering-specification` for unresolved material
+contracts. Keep routine decisions local. Respect the host's delegation rules and use
+`baton-fanout-skill` before any subagent. Preserve one owner for final verification.
 
-Compose when all of the following hold:
-
-- at least three similar reads, or at least two independent reads whose results require a join or deterministic reduction;
-- every nested call is pure or read-only;
-- the live tool instructions permit programmatic use and the selected concurrency shape;
-- call count, output size, timeout, and partial-failure behavior can be bounded in advance;
-- composition reduces model round trips or resident context enough to justify the wrapper.
-
-When uncertain about a tool's effect class or parallel-safety, call it directly.
-
-## Preserve the host and tool contracts
-
-- Treat the live tool schema and its instructions as authoritative. A composition wrapper grants no extra permission.
-- Keep messages, thread changes, email, deploys, purchases, trades, authentication changes, destructive filesystem actions, publication, and other approval-sensitive or external writes as direct typed host calls.
-- Do not hide `apply_patch`, mutating shell commands, or connector writes inside a composition program.
-- Do not compose tools that require a dedicated call boundary or explicitly forbid parallel calls. In particular, keep web access on its required standalone path.
-- Use `baton-fanout-skill` for subagents; this skill is single-agent tool orchestration, not delegation.
-- Consider `long-run-supervisor` only when a long command would otherwise cause repeated status
-  turns, lost output, or ambiguous recovery. A reliable deadline-bound blocking command stays on
-  the direct path even when it exceeds five minutes; this skill is not a polling or waiting loop.
-- Use the relevant product skill, such as `aar-operations`, for product-specific handles, grants, revisions, reconciliation, and delivery boundaries.
-- Use `aar-operations` and its `aar_program_workspace_*` tools when a callable AAR surface is
-  available and persistent live Python objects, NumPy/pandas, helper functions, or multi-turn
-  analysis state materially help. Inspect AAR capabilities first and require an executed dependency
-  smoke before assuming NumPy or pandas is installed. Keep external tool calls in the host, transfer
-  only bounded structured values, and never treat the programmable workspace as a typed-tool bridge,
-  security sandbox, or authority surface. If AAR is unavailable, use a one-shot host transform or an
-  explicitly selected alternative instead of silently routing to a retired plugin.
-
-## Define a bounded contract
+## Bound a multi-tool read
 
 Before writing the program, identify:
 
@@ -71,7 +57,7 @@ Do not load the whole tool catalog into model-visible output. If discovery is ne
 
 ## Compose in Codex App JavaScript
 
-The program runs in a fresh V8 isolate, not Node.js.
+Codex functions.exec runs in a fresh V8 isolate. Use the host tool schema for nested calls.
 
 - Call nested tools through `await tools.<tool_name>(...)`.
 - Await every promise; unawaited work is discarded when the isolate ends.
@@ -86,23 +72,29 @@ A safe read-only pattern is:
 
 ```javascript
 const inputs = boundedInputs.slice(0, maxItems);
-const settled = await Promise.allSettled(
-  inputs.map(input => tools.some_read_tool({ id: input }))
-);
-
-const ok = [];
-const failures = [];
-for (let i = 0; i < settled.length; i++) {
-  const item = settled[i];
-  if (item.status === "fulfilled") ok.push(normalize(item.value));
-  else failures.push({ input: inputs[i], error: String(item.reason) });
+const omitted = boundedInputs.length - inputs.length;
+const ok = [], failures = [];
+if (!Number.isSafeInteger(concurrency) || concurrency < 1) throw Error("invalid concurrency");
+for (let start = 0; start < inputs.length; start += concurrency) {
+  const group = inputs.slice(start, start + concurrency);
+  const settled = await Promise.allSettled(group.map(async id => {
+    const reply = await tools.some_read_tool({ id });
+    if (reply.isError) throw Error("tool error");
+    return normalize(reply);
+  }));
+  settled.forEach((item, i) => {
+    if (item.status === "fulfilled") ok.push(item.value);
+    else failures.push(start + i);
+  });
 }
-
-const result = validateAndReduce(ok);
-text(JSON.stringify({ result, failures, complete: failures.length === 0 }));
+const complete = omitted === 0 && failures.length === 0;
+const result = ok.length ? validateAndReduce(ok) : null;
+text(JSON.stringify({ result, failures, omitted, complete }));
 ```
 
-Adapt names to the actual typed schema; never invent a callable.
+The example assumes a positive safe integer maxItems, a bounded array and a partial-safe reducer.
+Check these before dispatch. Map the placeholder to a real typed method. Treat failures as input
+positions. Never infer a complete negative answer from an omitted or failed read.
 
 ## Validate before returning
 

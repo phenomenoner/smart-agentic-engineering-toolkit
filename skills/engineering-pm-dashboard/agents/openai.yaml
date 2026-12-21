@@ -1,0 +1,6 @@
+interface:
+  display_name: "Engineering PM Dashboard"
+  short_description: "Track engineering dependencies and evidence"
+  default_prompt: "Use $engineering-pm-dashboard to organize this engineering roadmap, dependencies, and acceptance evidence."
+policy:
+  allow_implicit_invocation: true

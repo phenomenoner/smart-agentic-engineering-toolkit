@@ -1,5 +1,13 @@
 # Behavior evaluation
 
+`cases/engineering-pm-dashboard.json` specifies dashboard activation, nearby non-activation,
+ordering conflicts, dependency validation and safe parallelism. These are static contracts with
+`evidenceStatus: NOT_RUN`, not observed fresh-host behavior.
+
+`cases/pmo-stance.json` covers explicit activation, a quoted non-trigger, an admitted Pareto dry run,
+and an unavailable explicit reviewer. These are static contracts with `evidenceStatus: NOT_RUN`.
+`tests/test_pmo_stance_ranker.py` exercises the local ranker and its decision semantics.
+
 `cases/state-machine-audit.json` adds 13 supplemental 0.6.0 contracts for the optional `@state-audit`
 prompt hook, proactive explicit and implicit state inventories, authority, justified no-change
 decisions, late results, scope isolation, performance equivalence, missing graphs and actual behavior
@@ -81,3 +89,9 @@ not provider-signed attestation.
 subsequent consumers, outcome-versus-error delivery, authority limits and cosmetic/local non-triggers.
 Static expectations do not certify runtime selection; keep independently observed forward-test
 results and fresh installed-host pickup separate. No new skill or profile is introduced.
+
+## Tool selection
+
+[Tool selection cases](cases/tool-selection.json) describe positive and negative decisions.
+The executable tests check snapshot behavior, partial results and policy conflicts. A passing
+local check makes no claim about implicit skill selection in a fresh host.

@@ -43,6 +43,13 @@ cutover, rollback, or delivery effect. A supported low-consequence, low-frequenc
 residual may use **bounded fail-open** with evidence and a repair trigger; it does not contaminate the
 whole candidate, summon another full review, or raise the authorized claim.
 
+## Choose a working method
+
+Use one batch for known questions. Reuse a checked snapshot for follow-ups on stable data.
+Prefer the original wait handle. Recheck the current role and model route before delegation.
+See [engineering tool selection](docs/tool-selection.md) and the
+[Node snapshot example](skills/programmatic-tool-composition/references/resident.md).
+
 ## What it adds
 
 - Behavioral specifications with observable acceptance, non-goals, failure semantics, and a
@@ -56,8 +63,8 @@ whole candidate, summon another full review, or raise the authorized claim.
   and contract-relevant failure class, then composition boundaries, then only the native or
   lifecycle behavior lower tiers cannot represent.
 - A constructibility-before-formalization brake for unfamiliar OS/provider/runtime primitives, plus
-  numeric specification, delivery, same-cause retry, and full-review wave limits. An unchanged third
-  same-cause attempt stops instead of receiving another successor name or reviewer.
+  numeric specification, delivery, same-cause retry, and full-review wave limits. Stop the affected mechanism at its declared limit.
+  Keep unrelated authorized work moving.
 - Policy binding for long tasks: pin the toolkit version and canonical commit; changed rules require
   an explicit rebind checkpoint or a restarted new task, never silent mid-task mixing.
 - Temporal ownership design for TOCTOU, ABA, PID or handle reuse, replacement cleanup, and rollback,
@@ -79,11 +86,16 @@ whole candidate, summon another full review, or raise the authorized claim.
 
 | Group | Skills |
 | --- | --- |
-| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
+| Core | `engineering-specification`, `engineering-debugging`, `engineering-implementation`, `engineering-wal`, `engineering-pm-dashboard`, `pmo-stance`, `batch-complete-independent-review`, `completeness-and-test-synthesis`, `incident-to-regression`, `specify-temporal-ownership`, `evolve-engineering-toolkit` |
 | Assurance | `canon-engineering-disciplines` |
 | Navigation and composition | `codegraph-first-navigation`, `programmatic-tool-composition` |
 | Windows and Codex adapters | `long-run-supervisor`, `codex-app-mcp-update` |
 | Explicit provider adapter | `claude-independent-review` |
+
+Use [`$pmo-stance`](skills/pmo-stance/SKILL.md) to coordinate engineering delivery. The main agent owns
+integration and acceptance, with Baton gating delegation. When admitted routes have comparable
+evidence, an offline Pareto ranker can recommend a route. Manual selection uses the explicit route
+or the active host policy's role default.
 
 See [`catalog/skills.json`](catalog/skills.json) and [`docs/taxonomy.md`](docs/taxonomy.md) for exact
 triggers, non-triggers, implicit-invocation policy, and canonical ownership.

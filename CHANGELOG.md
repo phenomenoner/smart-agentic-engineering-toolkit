@@ -4,6 +4,19 @@ All notable changes are documented here. Versions follow Semantic Versioning.
 
 ## [Unreleased]
 
+- Distinguish one-shot batches, persistent Node analysis and bounded multi-tool reads.
+  Report omitted inputs and tool failures. Prefer native waits for reliable sessions.
+- Intersect PMO candidates with current role permissions and live model availability.
+  Keep named routes explicit and separate native execution from independent review.
+- Scope formal review limits to their protocol. Distinguish task-based Canvas from classic hooks.
+
+- Add an engineering roadmap dashboard skill with validated dependencies, acceptance evidence and optional local progress.
+
+- Add the explicit `pmo-stance` skill for main-agent ownership and bounded delegation. Its offline
+  ranker compares admitted routes on a shared Pareto scorecard and supports host-policy defaults.
+- Add an on-request local SQLite agent board to PMO stance, with replies, inbox cursors and Markdown
+  export.
+
 ## [0.6.0] - 2026-11-11
 
 - Add explicit and implicit state-machine investigation and optimization to `engineering-debugging`,

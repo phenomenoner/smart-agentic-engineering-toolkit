@@ -1,6 +1,6 @@
 interface:
   display_name: "Programmatic Tool Composition"
-  short_description: "Compose bounded read-heavy tool workflows"
-  default_prompt: "Use $programmatic-tool-composition to batch and reduce these read-only tool calls safely."
+  short_description: "Choose batches, persistent JS or bounded tool reads"
+  default_prompt: "Use $programmatic-tool-composition to choose a direct read, a batch, a reusable snapshot or a bounded join for this analysis."
 policy:
   allow_implicit_invocation: true

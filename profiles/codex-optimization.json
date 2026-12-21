@@ -5,7 +5,7 @@
   "class": "optional",
   "status": "owned",
   "default": false,
-  "description": "Codex-specific bounded composition of independent read-only or pure tool operations.",
+  "description": "Choose batch execution, reusable Node snapshots or bounded composition of read-only operations.",
   "skills": [
     "programmatic-tool-composition"
   ],

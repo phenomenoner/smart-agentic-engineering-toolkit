@@ -60,9 +60,9 @@ The WAL summarizes; it does not become the source of truth for code, tests, rele
 Record exact pointers and hashes when material, then verify the referenced bytes before relying on
 them after a pause.
 
-Context Canvas may add a semantic map or historical snapshots when a trusted identity and callable
-tools exist. Canvas failure must not block the WAL or core work. Never guess, copy, or derive a Canvas
-identity. AAR and knowledge graphs are also optional navigation/compute layers, not WAL authority.
+Use a callable task-based Canvas for a useful map. Keep its returned task ID and revision.
+Only classic hook-bound sessions require the trusted hook identifier. Never guess an ID.
+If the optional tool is unavailable, use the existing durable record and continue.
 
 ## Minimal record
 
@@ -110,11 +110,10 @@ where core and several host/adoption seams need independent qualification, read
 specification, implementation, review, completeness, and WAL owners into five logical roles, a
 specification loop, a delivery loop, and a bounded shadow specification reopen.
 
-Activation must record the exact toolkit version/commit and numeric defaults from the reference.
+Activation must record the exact toolkit version/commit and the applicable numeric limits.
 No canon profile is valid without numeric loop budgets.
-Silent policy mixing is prohibited. Budget exhaustion, a repeated/oscillating signature, or an
-unchanged third same-cause attempt stops `BLOCKED`/`INCOMPLETE`; it does not create another successor
-or reviewer wave. Risk remains local to the affected effect boundary.
+Silent policy mixing is prohibited. At the declared limit, stop that mechanism and preserve its evidence.
+Do not reset counters through a successor or extra reviewer. Continue independent authorized work. Risk remains local to the affected effect boundary.
 
 The profile does not require five simultaneous subagents, a persistent state machine, or a universal
 stage taxonomy. Freeze the commitment floor and target stage, keep core/seam/per-target/overall

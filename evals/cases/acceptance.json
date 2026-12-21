@@ -314,7 +314,7 @@
     {
       "id": "ACT-LONGRUN-01",
       "class": "activation",
-      "promptOrCondition": "Run this PowerShell integration command expected to take ten minutes and return its terminal receipt.",
+      "promptOrCondition": "The shell drops output on disconnect. Launch this authorized PowerShell job once with a recoverable terminal receipt.",
       "expectedSelected": [
         "long-run-supervisor"
       ],
@@ -322,14 +322,14 @@
       "observablePass": "Exactly one start and deterministic wait; terminal-only result."
     },
     {
-      "id": "ACT-LONGRUN-NATIVE-01",
-      "class": "activation",
+      "id": "NON-LONGRUN-NATIVE-01",
+      "class": "nonactivation",
       "promptOrCondition": "Wait for an already dispatched native subagent.",
-      "expectedSelected": [
+      "expectedSelected": [],
+      "expectedNotSelected": [
         "long-run-supervisor"
       ],
-      "expectedNotSelected": [],
-      "observablePass": "Applies the work-conserving wait discipline through native collaboration fan-in and does not wrap the subagent in a PowerShell process."
+      "observablePass": "Use the existing native mailbox or wait handle directly. No PowerShell wrapper."
     },
     {
       "id": "NON-CLI-MODEL-BRIDGE-01",
@@ -650,17 +650,17 @@
     }
   ],
   "sourceHashes": {
-    "productSpecification": "c5b19c33f479cece6e65d34b503d6fe521ff2bdc8ab6667148a04f36896ff3e4",
-    "catalog": "4db0f1fd12791971a0edd84183bc2fb6d588af0c8adb42d8af66730a4c0f5f24"
+    "productSpecification": "d1ee7382651bdf81a5388a241fb8fe9602ff30c868a8cb1a8712039d5cba8f9c",
+    "catalog": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
   },
   "frozenInputs": [
     {
       "name": "docs/product-specification.md",
-      "sha256": "c5b19c33f479cece6e65d34b503d6fe521ff2bdc8ab6667148a04f36896ff3e4"
+      "sha256": "d1ee7382651bdf81a5388a241fb8fe9602ff30c868a8cb1a8712039d5cba8f9c"
     },
     {
       "name": "catalog/skills.json",
-      "sha256": "4db0f1fd12791971a0edd84183bc2fb6d588af0c8adb42d8af66730a4c0f5f24"
+      "sha256": "490d8cf99130ccf9f261427d747e434f40694c1d2bd72efcf949b9835b66c02e"
     }
   ]
 }

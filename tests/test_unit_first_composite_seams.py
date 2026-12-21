@@ -10,8 +10,8 @@ CASES_PATH = ROOT / "evals" / "cases" / "unit-first-composite-seams.json"
 EXPECTED_CASE_IDS = [
     "COMPOSITE-SEAM-UNIT-FIRST",
     "COMPOSITE-SEAM-COMPOSITION-BEFORE-NATIVE",
-    "COMPOSITE-SEAM-LUNA-ELIGIBLE",
-    "COMPOSITE-SEAM-NON-LUNA-JUDGMENT",
+    "COMPOSITE-SEAM-BOUNDED-WORKER",
+    "COMPOSITE-SEAM-QUALIFIED-REVIEW",
     "NON-COMPOSITE-SEAM-DIRECT",
 ]
 
@@ -66,22 +66,22 @@ def test_unit_composition_and_native_order_is_explicit() -> None:
     assert "No failure-partition matrix" in direct["prohibitedEffects"]
 
 
-def test_baton_model_routes_keep_judgment_and_synthesis_out_of_luna() -> None:
+def test_baton_routes_separate_routine_work_from_review() -> None:
     cases = {case["id"]: case for case in load_corpus()["cases"]}
-    eligible = cases["COMPOSITE-SEAM-LUNA-ELIGIBLE"]
+    eligible = cases["COMPOSITE-SEAM-BOUNDED-WORKER"]
     assert eligible["expectedNotSelected"] == []
-    assert "native gpt-5.6-luna at max" in eligible["observablePass"]
+    assert "an admitted execution route" in eligible["observablePass"]
     assert "main agent" in eligible["observablePass"]
 
-    judgment = cases["COMPOSITE-SEAM-NON-LUNA-JUDGMENT"]
+    judgment = cases["COMPOSITE-SEAM-QUALIFIED-REVIEW"]
     assert judgment["expectedSelected"] == [
         "engineering-specification",
         "batch-complete-independent-review",
         "completeness-and-test-synthesis",
     ]
     assert judgment["expectedNotSelected"] == []
-    assert "gpt-5.6-sol at high" in judgment["observablePass"]
-    assert "Luna does not approve" in judgment["prohibitedEffects"]
+    assert "distinct qualified reviewer" in judgment["observablePass"]
+    assert "A routine worker does not approve" in judgment["prohibitedEffects"]
 
 
 def test_skill_and_integration_contracts_form_one_conditional_ladder() -> None:
@@ -112,8 +112,8 @@ def test_skill_and_integration_contracts_form_one_conditional_ladder() -> None:
     assert "not a mandatory test pyramid" in completeness
 
     assert "Never route independent review through Luna" in review
-    assert "`gpt-5.6-sol` at `high`" in review
-    assert "native `gpt-5.6-luna` at `max`" in integrations
+    assert "distinct qualified reviewer" in review
+    assert "current role policy" in integrations
     assert "main agent keeps" in integrations
 
 

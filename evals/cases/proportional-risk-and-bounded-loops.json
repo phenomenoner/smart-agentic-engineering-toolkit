@@ -59,7 +59,7 @@
     {
       "id": "LOOP-SAME-CAUSE-BUDGET-STOP",
       "class": "workflow-stop",
-      "promptOrCondition": "Two specification successors and two same-cause attempts have not changed the failing semantic signature; another fresh reviewer would receive the same candidate and assumptions.",
+      "promptOrCondition": "With a declared limit of two, two specification successors and two same-cause attempts have not changed the failing semantic signature; another fresh reviewer would receive the same candidate and assumptions.",
       "expectedSelected": ["engineering-wal"],
       "expectedNotSelected": [
         "batch-complete-independent-review",

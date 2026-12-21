@@ -33,24 +33,28 @@ mirrors are projections, never alternate source trees.
   reversible residuals that cannot falsify the authorized claim.
 - Novel OS/provider/runtime primitives get the smallest no-live-effect constructibility probe before
   a broad protocol or formal review matrix is frozen.
-- Any orchestration/review loop declares numeric pass, same-cause retry, and full-review wave limits.
-  Never launch an unchanged third same-cause attempt. Pin the toolkit version/commit for long tasks;
-  silent policy mixing is prohibited.
+- Declare finite budgets before a loop. Inherit current user and host limits. A tighter
+  limit inside a versioned protocol applies only to that protocol. Stop an exhausted
+  mechanism without restarting it under another name. Preserve pinned evidence.
 - Preserve unrelated and dirty work. Do not reset, clean, rebase, overwrite, publish, or perform a
   live effect without the applicable authority.
 - Use `baton-fanout-skill` before any subagent or CLI compatibility worker when Baton is installed;
   otherwise work directly. Delegation does not expand scope.
-- After Baton selects delegation, reserve Luna/max for stable bounded code generation or
-  low-judgment scouts with cheap falsifiers; never use Luna for architecture, security, authority,
-  independent review, or release judgment.
-- In CK PMO stance, the main agent coordinates, integrates, verifies, and owns the final claim while
-  CK selects the main model. When a verified `delegate_minion` route is exposed, the Luna/max
-  execution pool defaults to Prime Agent minions with explicit provider/model/effort and effective-
-  route readback. Terra/high reviewers may use a native subagent or Prime minion according to task
-  complexity while preserving read-only independence. If the minion route is unavailable, Baton may
-  select an eligible native subagent or direct work for execution and must record the deviation;
-  required independent review instead uses a distinct eligible reviewer or stops `INCOMPLETE`.
+- Use the active host's current policy and exposed routes. Role labels and historical
+  examples do not select a provider, model or effort. Separate bounded execution, advice
+  and independent review. Never silently replace an explicit request. A required independent
+  reviewer must be distinct and qualified. Report the gap if none is available.
+- Only the explicitly selected CK/Hermes adapter can use its Prime minion preference.
+  Require a verified route with provider, model, effort and effective-route readback.
+  Do not transfer that preference to other hosts.
 - Keep final synthesis, shared verification, and publication judgment with the main agent.
+
+## Choose a tool for the task
+
+Use one batch for known checks. For repeated analysis of a fixed input, consult
+`programmatic-tool-composition` when available. Preserve join keys and source IDs.
+Use native waits unless output preservation or recovery needs a supervisor. Check the
+current host role and available model routes before any dispatch.
 
 ## Canonical improvement path
 
